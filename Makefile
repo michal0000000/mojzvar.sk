@@ -1,4 +1,4 @@
-.PHONY: install css serve docker-up docker-down clean
+.PHONY: install css dev serve docker-up docker-down clean
 
 PORT ?= 8090
 
@@ -11,7 +11,10 @@ install:            ## Python venv + npm deps
 css:                ## Rebuild assets/css/tailwind.css from index.html
 	npm run build:css
 
-serve:              ## Run the local server (http://localhost:$(PORT))
+dev:                ## Tailwind watch + uvicorn --reload (http://localhost:$(PORT))
+	npm run dev
+
+serve:              ## Run the server only (http://localhost:$(PORT))
 	./.venv/bin/uvicorn app.main:app --reload --host 0.0.0.0 --port $(PORT)
 
 docker-up:          ## Build + start the container

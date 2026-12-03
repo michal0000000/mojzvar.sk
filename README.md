@@ -26,11 +26,12 @@ legacy/website.html     pôvodný jeden súbor, len pre referenciu
 
 ```bash
 make install     # venv + pip + npm
-make css         # vygeneruje assets/css/tailwind.css (už je commitnutý)
-make serve       # http://localhost:8090
+make dev         # Tailwind watch + server s reloadom → http://localhost:8090
 ```
 
-Port 8090 (8080 zaberá newsss log-telegram-service). Zmena: `make serve PORT=9000`.
+`npm run dev` spúšťa dve veci naraz: `tailwindcss --watch` (prebuildí CSS pri zmene
+`index.html`) a `uvicorn --reload`. Samotný server: `npm run serve`.
+Port 8090 (8080 zaberá newsss log-telegram-service). Zmena: `PORT=9000 make serve`.
 
 ## Docker
 
