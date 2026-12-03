@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OPENWELD // R1 — Prvý open-source zvárací robot</title>
+  <title>MOJZVAR // R1 — Prvý open-source zvárací robot</title>
 
-  <meta name="description" content="OPENWELD R1 - prvý open-source zvárací robot. 6 osí, 42 tlačených dielov, štandardné metrické skrutky, otvorený STEP a STL balík." />
+  <meta name="description" content="MOJZVAR R1 - prvý open-source zvárací robot. 6 osí, 42 tlačených dielov, štandardné metrické skrutky, otvorený STEP a STL balík." />
   <meta name="theme-color" content="#111315" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="sk_SK" />
-  <meta property="og:title" content="OPENWELD // R1 — Prvý open-source zvárací robot" />
+  <meta property="og:title" content="MOJZVAR // R1 — Prvý open-source zvárací robot" />
   <meta property="og:description" content="6 osí, 42 tlačených dielov, štandardné metrické skrutky. Celý návrh otvorený." />
   <meta property="og:image" content="/og-cover.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -50,7 +50,7 @@
           <circle cx="12" cy="12" r="1.4" fill="#84A92C" stroke="none" />
         </svg>
         <span class="font-sans font-bold tracking-[-0.02em] text-[15px] text-cad-ink">
-          OPENWELD <span class="font-mono font-medium text-cad-slate">// R1</span>
+          MOJZVAR <span class="font-mono font-medium text-cad-slate">// R1</span>
         </span>
       </a>
 
@@ -86,8 +86,20 @@
         </a>
       </nav>
 
-      <!-- Right: Sharp Technical CTA + Mobile Toggle -->
+      <!-- Right: Sharp Technical CTA + GitHub + Mobile Toggle -->
       <div class="flex items-center gap-3">
+        <a
+          href="https://github.com/michal0000000/mojzvar.sk"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub repozitár (nové okno)"
+          title="GitHub"
+          class="hidden lg:inline-flex items-center justify-center w-10 h-10 border border-slate-900/15 bg-white/80 text-cad-ink hover:bg-cad-ink hover:text-white transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cad-ink/30"
+        >
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true">
+            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+          </svg>
+        </a>
         <button
           type="button"
           data-open-modal
@@ -485,7 +497,7 @@
                 <img
                   src="assets/img/base-screws.png"
                   width="1822"
-                  height="862"
+                  height="854"
                   loading="lazy"
                   decoding="async"
                   alt="Štandardné metrické skrutky na základni robota"
@@ -555,7 +567,7 @@
                 <img
                   src="assets/img/cable-routing.png"
                   width="1653"
-                  height="842"
+                  height="834"
                   loading="lazy"
                   decoding="async"
                   alt="Vytlačené energetické reťaze a vedenie káblov"
@@ -1014,7 +1026,7 @@
               <circle cx="12" cy="12" r="1.4" fill="#84A92C" stroke="none" />
             </svg>
             <span class="font-sans font-bold tracking-[-0.02em] text-[15px] text-cad-ink">
-              OPENWELD <span class="font-mono font-medium text-cad-slate">// R1</span>
+              MOJZVAR <span class="font-mono font-medium text-cad-slate">// R1</span>
             </span>
           </div>
           <p class="mt-4 text-sm leading-relaxed text-cad-muted max-w-[36ch]">
@@ -1060,9 +1072,14 @@
               </button>
             </li>
             <li>
-              <button type="button" data-open-modal class="hover:text-cad-ink transition-colors text-left">
-                Firmware &amp; Kalibrácia →
-              </button>
+              <a
+                href="https://github.com/michal0000000/mojzvar.sk"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-cad-ink transition-colors"
+              >
+                Firmware (GitHub) →
+              </a>
             </li>
           </ul>
         </div>
@@ -1072,7 +1089,7 @@
     <!-- SolidWorks-style Bottom Status Bar -->
     <div class="border-t border-slate-900/10 bg-cad-surface/70">
       <div class="w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] tracking-[0.06em] text-cad-slate">
-        <span>© 2026 OPENWELD PROJECT</span>
+        <span>© 2026 MOJZVAR PROJECT</span>
         <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
           <span>JEDNOTKY: MMGS</span>
           <span class="text-slate-300">·</span>
@@ -1099,7 +1116,7 @@
       <div class="flex items-center justify-between px-6 py-4 bg-cad-surface border-b-2 border-cad-ink">
         <div>
           <div class="font-mono text-[10.5px] tracking-[0.1em] uppercase text-cad-slate">
-            OPENWELD // R1 // REV 1.0
+            MOJZVAR // R1 // REV 1.0
           </div>
           <h3 id="modal-title" class="mt-0.5 text-lg font-bold tracking-[-0.02em] text-cad-ink">
             Stiahnuť open-source balík
@@ -1119,12 +1136,12 @@
       <div class="divide-y divide-slate-900/15">
         <button
           type="button"
-          data-download-file="openweld_r1_stl_pack_v1.0.zip"
+          data-download-file="mojzvar_r1_stl_pack_v1.0.zip"
           class="w-full px-6 py-4 flex items-center justify-between gap-4 hover:bg-cad-surface transition-colors text-left group"
         >
           <div>
             <div class="font-mono text-sm font-semibold text-cad-ink">STL balík (42 dielov)</div>
-            <div class="mt-0.5 font-mono text-[11px] text-cad-slate">openweld_r1_stl_pack_v1.0.zip · PA12-CF / PETG / ASA · 48,4 MB</div>
+            <div class="mt-0.5 font-mono text-[11px] text-cad-slate">mojzvar_r1_stl_pack_v1.0.zip · PA12-CF / PETG / ASA · 48,4 MB</div>
           </div>
           <span class="font-mono text-xs px-2.5 py-1 border border-cad-ink group-hover:bg-cad-ink group-hover:text-white transition-colors shrink-0">
             .STL ↓
@@ -1133,12 +1150,12 @@
 
         <button
           type="button"
-          data-download-file="openweld_r1_assembly_solidworks.step"
+          data-download-file="mojzvar_r1_assembly_solidworks.step"
           class="w-full px-6 py-4 flex items-center justify-between gap-4 hover:bg-cad-surface transition-colors text-left group"
         >
           <div>
             <div class="font-mono text-sm font-semibold text-cad-ink">STEP zostava (SolidWorks)</div>
-            <div class="mt-0.5 font-mono text-[11px] text-cad-slate">openweld_r1_assembly_solidworks.step · AP214 · 112,0 MB</div>
+            <div class="mt-0.5 font-mono text-[11px] text-cad-slate">mojzvar_r1_assembly_solidworks.step · AP214 · 112,0 MB</div>
           </div>
           <span class="font-mono text-xs px-2.5 py-1 border border-cad-ink group-hover:bg-cad-ink group-hover:text-white transition-colors shrink-0">
             .STEP ↓
@@ -1147,12 +1164,12 @@
 
         <button
           type="button"
-          data-download-file="openweld_r1_bom_v1.0.csv"
+          data-download-file="mojzvar_r1_bom_v1.0.csv"
           class="w-full px-6 py-4 flex items-center justify-between gap-4 hover:bg-cad-surface transition-colors text-left group"
         >
           <div>
             <div class="font-mono text-sm font-semibold text-cad-ink">Kusovník materiálu (BOM)</div>
-            <div class="mt-0.5 font-mono text-[11px] text-cad-slate">openweld_r1_bom_v1.0.csv · Skrutky, ložiská, motory · 24 KB</div>
+            <div class="mt-0.5 font-mono text-[11px] text-cad-slate">mojzvar_r1_bom_v1.0.csv · Skrutky, ložiská, motory · 24 KB</div>
           </div>
           <span class="font-mono text-xs px-2.5 py-1 border border-cad-ink group-hover:bg-cad-ink group-hover:text-white transition-colors shrink-0">
             .CSV ↓
@@ -1161,12 +1178,12 @@
 
         <button
           type="button"
-          data-download-file="openweld_r1_montazny_manual.pdf"
+          data-download-file="mojzvar_r1_montazny_manual.pdf"
           class="w-full px-6 py-4 flex items-center justify-between gap-4 hover:bg-cad-surface transition-colors text-left group"
         >
           <div>
             <div class="font-mono text-sm font-semibold text-cad-ink">Montážny manuál &amp; Firmware</div>
-            <div class="mt-0.5 font-mono text-[11px] text-cad-slate">openweld_r1_montazny_manual.pdf · Kalibrácia 6 osí · 14,2 MB</div>
+            <div class="mt-0.5 font-mono text-[11px] text-cad-slate">mojzvar_r1_montazny_manual.pdf · Kalibrácia 6 osí · 14,2 MB</div>
           </div>
           <span class="font-mono text-xs px-2.5 py-1 border border-cad-ink group-hover:bg-cad-ink group-hover:text-white transition-colors shrink-0">
             .PDF ↓

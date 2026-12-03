@@ -1,8 +1,8 @@
 services:
-  openweld:
+  mojzvar:
     build: .
-    image: openweld-site:local
-    container_name: openweld-site
+    image: mojzvar-site:local
+    container_name: mojzvar-site
     ports:
       - "8090:8080"
     restart: unless-stopped

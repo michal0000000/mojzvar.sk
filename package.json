@@ -1,8 +1,8 @@
 {
-  "name": "openweld-site",
+  "name": "mojzvar-site",
   "version": "1.0.0",
   "private": true,
-  "description": "OPENWELD // R1 product page — static site",
+  "description": "MOJZVAR // R1 product page — static site",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

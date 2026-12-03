@@ -1,4 +1,4 @@
-# OPENWELD // R1 — web
+# MOJZVAR // R1 — web
 
 Statická jednostránková prezentácia open-source zváracieho robota.
 Vite dev server + Tailwind (PostCSS), produkcia = `dist/` servírovaný FastAPI.

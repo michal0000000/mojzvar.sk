@@ -1,4 +1,4 @@
-"""Static file server for the built OPENWELD R1 site.
+"""Static file server for the built MOJZVAR R1 site.
 
 Serves the Vite build output (`dist/`) - index.html at `/`, hashed files under
 `/assets/`. Nothing else in the repo is reachable over HTTP.
@@ -27,7 +27,7 @@ ASSET_CACHE = "public, max-age=31536000, immutable"
 DOC_CACHE = "no-cache"
 
 app = FastAPI(
-    title="OPENWELD R1",
+    title="MOJZVAR R1",
     docs_url=None,
     redoc_url=None,
     openapi_url=None,

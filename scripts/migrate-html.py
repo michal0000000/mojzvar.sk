@@ -26,11 +26,11 @@ IMAGE_MAP = {
     "flexibilny nadstavec na efektor_2.png": "assets/img/effector-flange.png",
 }
 
-HEAD_LINKS = """  <meta name="description" content="OPENWELD R1 - prvý open-source zvárací robot. 6 osí, 42 tlačených dielov, štandardné metrické skrutky, otvorený STEP a STL balík." />
+HEAD_LINKS = """  <meta name="description" content="MOJZVAR R1 - prvý open-source zvárací robot. 6 osí, 42 tlačených dielov, štandardné metrické skrutky, otvorený STEP a STL balík." />
   <meta name="theme-color" content="#111315" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="sk_SK" />
-  <meta property="og:title" content="OPENWELD // R1 — Prvý open-source zvárací robot" />
+  <meta property="og:title" content="MOJZVAR // R1 — Prvý open-source zvárací robot" />
   <meta property="og:description" content="6 osí, 42 tlačených dielov, štandardné metrické skrutky. Celý návrh otvorený." />
   <meta property="og:image" content="assets/img/robot-cad.png" />
   <meta name="twitter:card" content="summary_large_image" />
