@@ -145,134 +145,130 @@
       id="hero"
       class="relative min-h-screen w-full flex items-center justify-center pt-20 pb-12 lg:py-0 px-6 sm:px-10 lg:px-14 scroll-mt-16"
     >
-      <div class="w-full max-w-[1600px] mx-auto relative hero-fit">
-        <!-- One-line hero headline: spans the full grid width, the CAD render runs behind it -->
-        <h1 class="hero-headline relative z-30 mb-8 lg:absolute lg:inset-x-0 lg:top-0 lg:mb-0 font-bold tracking-[-0.035em] leading-[0.94] text-cad-ink pointer-events-none">
-          Pozri sa zblízka.
-        </h1>
+      <div class="w-full max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center hero-fit">
+        <!-- LEFT COLUMN (~40%) -->
+        <div class="lg:col-span-4 flex flex-col justify-center items-start z-10 lg:pr-4">
+          <h1 class="hero-headline font-bold tracking-[-0.035em] leading-[1.02] text-cad-ink">
+            Pozri sa zblízka.
+          </h1>
+          <p class="mt-6 text-lg sm:text-xl lg:text-[1.28rem] font-normal leading-[1.6] text-cad-muted max-w-[34rem]">
+            Priemyselné zváranie bez priemyselného rozpočtu. Prvý open-source zvárací robot.
+          </p>
 
-        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center lg:items-start">
-          <!-- LEFT COLUMN (~40%) -->
-          <div class="hero-copy lg:col-span-4 flex flex-col justify-start items-start z-10 lg:pr-4">
-            <p class="mt-6 text-lg sm:text-xl lg:text-[1.28rem] font-normal leading-[1.6] text-cad-muted max-w-[34rem]">
-              Priemyselné zváranie bez priemyselného rozpočtu. Prvý open-source zvárací robot.
-            </p>
-
-            <div class="mt-8 inline-flex items-center gap-2.5 font-mono text-[11px] sm:text-xs tracking-[0.06em] uppercase text-cad-slate">
-              <span class="relative flex h-2 w-2">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cad-lime opacity-60"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-cad-lime"></span>
-              </span>
-              <span>[ HÝB KURZOROM PRE CAD LUPU // 2.5× ZOOM ]</span>
-            </div>
+          <div class="mt-8 inline-flex items-center gap-2.5 font-mono text-[11px] sm:text-xs tracking-[0.06em] uppercase text-cad-slate">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cad-lime opacity-60"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-cad-lime"></span>
+            </span>
+            <span>[ HÝB KURZOROM PRE CAD LUPU // 2.5× ZOOM ]</span>
           </div>
+        </div>
 
-          <!-- RIGHT COLUMN (~60%): Interactive Robot Render & Precision Magnifier -->
-          <div class="lg:col-span-8 relative flex items-center justify-end w-full lg:z-20">
-            <div
-              id="cad-stage"
-              class="relative inline-block max-w-full shrink-0 lg:w-[112%] lg:max-w-none no-select cursor-crosshair touch-none"
-              aria-label="Interaktívny CAD náhľad zváracieho robota"
+        <!-- RIGHT COLUMN (~60%): Interactive Robot Render & Precision Magnifier -->
+        <div class="lg:col-span-8 relative flex items-center justify-end w-full">
+          <div
+            id="cad-stage"
+            class="relative inline-block max-w-full shrink-0 lg:w-[112%] lg:max-w-none no-select cursor-crosshair touch-none"
+            aria-label="Interaktívny CAD náhľad zváracieho robota"
+          >
+            <div id="img-crop-frame" class="relative inline-block max-w-full overflow-hidden">
+              <img
+                id="base-robot-img"
+                src="assets/img/robot-cad.png"
+                width="1138"
+                height="771"
+                decoding="async"
+                fetchpriority="high"
+                alt="Open-source zvárací robot — 3D CAD bočný pohľad"
+                draggable="false"
+                class="block max-w-full h-auto pointer-events-none select-none"
+              />
+            </div>
+
+            <!-- Subtle CAD Target Markers for the 5 key STL components -->
+            <div id="hotspot-markers" class="absolute inset-0 pointer-events-none z-10"></div>
+
+            <!-- SVG Technical Leader Line Overlay -->
+            <svg
+              id="leader-svg"
+              class="absolute inset-0 w-full h-full overflow-visible pointer-events-none z-30"
+              aria-hidden="true"
             >
-              <div id="img-crop-frame" class="relative inline-block max-w-full overflow-hidden">
-                <img
-                  id="base-robot-img"
-                  src="assets/img/robot-cad.png"
-                  width="1138"
-                  height="771"
-                  decoding="async"
-                  fetchpriority="high"
-                  alt="Open-source zvárací robot — 3D CAD bočný pohľad"
-                  draggable="false"
-                  class="block max-w-full h-auto pointer-events-none select-none"
-                />
+              <circle id="leader-anchor-pulse" cx="0" cy="0" r="9" fill="none" stroke="#84A92C" stroke-width="1" opacity="0" />
+              <circle id="leader-anchor-outer" cx="0" cy="0" r="4.5" fill="#ffffff" stroke="#111315" stroke-width="1.25" opacity="0" />
+              <circle id="leader-anchor-core" cx="0" cy="0" r="1.8" fill="#84A92C" opacity="0" />
+              <path
+                id="leader-line"
+                d=""
+                fill="none"
+                stroke="#111315"
+                stroke-width="1.15"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+                class="leader-path"
+                opacity="0"
+              />
+            </svg>
+
+            <!-- Floating STL Technical Callout Label -->
+            <div
+              id="stl-callout"
+              class="absolute top-0 left-0 z-40 pointer-events-none opacity-0 transition-opacity duration-150"
+            >
+              <div class="inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-sm border border-slate-900/20 px-2.5 py-1 shadow-sm whitespace-nowrap font-mono text-[11px] sm:text-[12px] tracking-[-0.01em]">
+                <span id="stl-filename" class="font-semibold text-cad-ink"></span>
+                <span class="text-slate-300 select-none">//</span>
+                <span id="stl-material" class="font-medium text-cad-lime"></span>
+                <span class="text-slate-300 select-none">//</span>
+                <span id="stl-meta" class="text-slate-600"></span>
               </div>
+            </div>
 
-              <!-- Subtle CAD Target Markers for the 5 key STL components -->
-              <div id="hotspot-markers" class="absolute inset-0 pointer-events-none z-10"></div>
+            <!-- Circular High-Precision CAD Magnifying Lens -->
+            <div
+              id="cad-lens"
+              class="lens-shell absolute top-0 left-0 w-[204px] h-[204px] rounded-full overflow-hidden pointer-events-none z-20 opacity-0 transition-opacity duration-150 bg-white"
+            >
+              <img
+                id="zoom-robot-img"
+                src="assets/img/robot-cad.png"
+                alt=""
+                draggable="false"
+                class="absolute top-0 left-0 max-w-none pointer-events-none select-none"
+                style="filter: contrast(1.08) saturate(1.08);"
+              />
+              <div id="lens-grid" class="lens-cad-grid absolute inset-0 pointer-events-none"></div>
+              <div class="lens-glass-sheen absolute inset-0 pointer-events-none"></div>
 
-              <!-- SVG Technical Leader Line Overlay -->
-              <svg
-                id="leader-svg"
-                class="absolute inset-0 w-full h-full overflow-visible pointer-events-none z-30"
-                aria-hidden="true"
-              >
-                <circle id="leader-anchor-pulse" cx="0" cy="0" r="9" fill="none" stroke="#84A92C" stroke-width="1" opacity="0" />
-                <circle id="leader-anchor-outer" cx="0" cy="0" r="4.5" fill="#ffffff" stroke="#111315" stroke-width="1.25" opacity="0" />
-                <circle id="leader-anchor-core" cx="0" cy="0" r="1.8" fill="#84A92C" opacity="0" />
-                <path
-                  id="leader-line"
-                  d=""
-                  fill="none"
-                  stroke="#111315"
-                  stroke-width="1.15"
-                  stroke-linecap="square"
-                  stroke-linejoin="miter"
-                  class="leader-path"
-                  opacity="0"
-                />
+              <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 220 220" aria-hidden="true">
+                <circle cx="110" cy="110" r="104" fill="none" stroke="rgba(15, 23, 42, 0.22)" stroke-width="0.75" stroke-dasharray="2 5.45" />
+                <g stroke="rgba(15, 23, 42, 0.55)" stroke-width="1">
+                  <line x1="110" y1="4" x2="110" y2="12" />
+                  <line x1="110" y1="208" x2="110" y2="216" />
+                  <line x1="4" y1="110" x2="12" y2="110" />
+                  <line x1="208" y1="110" x2="216" y2="110" />
+                </g>
+                <g id="lens-crosshair" stroke="rgba(17, 19, 21, 0.65)" stroke-width="0.9">
+                  <line x1="110" y1="86" x2="110" y2="103" />
+                  <line x1="110" y1="117" x2="110" y2="134" />
+                  <line x1="86" y1="110" x2="103" y2="110" />
+                  <line x1="117" y1="110" x2="134" y2="110" />
+                  <circle cx="110" cy="110" r="5" fill="none" stroke-width="0.9" />
+                </g>
               </svg>
 
-              <!-- Floating STL Technical Callout Label -->
-              <div
-                id="stl-callout"
-                class="absolute top-0 left-0 z-40 pointer-events-none opacity-0 transition-opacity duration-150"
-              >
-                <div class="inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-sm border border-slate-900/20 px-2.5 py-1 shadow-sm whitespace-nowrap font-mono text-[11px] sm:text-[12px] tracking-[-0.01em]">
-                  <span id="stl-filename" class="font-semibold text-cad-ink"></span>
-                  <span class="text-slate-300 select-none">//</span>
-                  <span id="stl-material" class="font-medium text-cad-lime"></span>
-                  <span class="text-slate-300 select-none">//</span>
-                  <span id="stl-meta" class="text-slate-600"></span>
+              <div class="absolute bottom-3.5 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none">
+                <div
+                  id="lens-zone-badge"
+                  class="px-2 py-0.5 bg-cad-ink/85 text-white font-mono text-[9.5px] tracking-[0.06em] uppercase whitespace-nowrap"
+                >
+                  ZÓNA: RAMENO
                 </div>
-              </div>
-
-              <!-- Circular High-Precision CAD Magnifying Lens -->
-              <div
-                id="cad-lens"
-                class="lens-shell absolute top-0 left-0 w-[204px] h-[204px] rounded-full overflow-hidden pointer-events-none z-20 opacity-0 transition-opacity duration-150 bg-white"
-              >
-                <img
-                  id="zoom-robot-img"
-                  src="assets/img/robot-cad.png"
-                  alt=""
-                  draggable="false"
-                  class="absolute top-0 left-0 max-w-none pointer-events-none select-none"
-                  style="filter: contrast(1.08) saturate(1.08);"
-                />
-                <div id="lens-grid" class="lens-cad-grid absolute inset-0 pointer-events-none"></div>
-                <div class="lens-glass-sheen absolute inset-0 pointer-events-none"></div>
-
-                <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 220 220" aria-hidden="true">
-                  <circle cx="110" cy="110" r="104" fill="none" stroke="rgba(15, 23, 42, 0.22)" stroke-width="0.75" stroke-dasharray="2 5.45" />
-                  <g stroke="rgba(15, 23, 42, 0.55)" stroke-width="1">
-                    <line x1="110" y1="4" x2="110" y2="12" />
-                    <line x1="110" y1="208" x2="110" y2="216" />
-                    <line x1="4" y1="110" x2="12" y2="110" />
-                    <line x1="208" y1="110" x2="216" y2="110" />
-                  </g>
-                  <g id="lens-crosshair" stroke="rgba(17, 19, 21, 0.65)" stroke-width="0.9">
-                    <line x1="110" y1="86" x2="110" y2="103" />
-                    <line x1="110" y1="117" x2="110" y2="134" />
-                    <line x1="86" y1="110" x2="103" y2="110" />
-                    <line x1="117" y1="110" x2="134" y2="110" />
-                    <circle cx="110" cy="110" r="5" fill="none" stroke-width="0.9" />
-                  </g>
-                </svg>
-
-                <div class="absolute bottom-3.5 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none">
-                  <div
-                    id="lens-zone-badge"
-                    class="px-2 py-0.5 bg-cad-ink/85 text-white font-mono text-[9.5px] tracking-[0.06em] uppercase whitespace-nowrap"
-                  >
-                    ZÓNA: RAMENO
-                  </div>
-                  <div
-                    id="lens-coords"
-                    class="mt-0.5 px-1.5 py-0.2 bg-white/85 text-slate-800 font-mono text-[8.5px] tracking-[0.03em] whitespace-nowrap"
-                  >
-                    X: 0.50 Y: 0.50 · 2.5×
-                  </div>
+                <div
+                  id="lens-coords"
+                  class="mt-0.5 px-1.5 py-0.2 bg-white/85 text-slate-800 font-mono text-[8.5px] tracking-[0.03em] whitespace-nowrap"
+                >
+                  X: 0.50 Y: 0.50 · 2.5×
                 </div>
               </div>
             </div>

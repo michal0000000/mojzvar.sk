@@ -198,9 +198,8 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* Hero: single-line headline that spans the grid width, with the CAD    */
-/* render running behind it. Sized in container units so it always fits   */
-/* on one line, from 320px phones up to the 1600px max width.            */
+/* Hero: single-line headline. Fills the column width on phones/tablets, */
+/* then steps down on desktop so it stops short of the CAD render.       */
 /* ------------------------------------------------------------------ */
 .hero-fit {
   container-type: inline-size;
@@ -219,8 +218,16 @@
 }
 
 @media (min-width: 1024px) {
-  /* Push the copy column below the absolutely positioned headline */
-  .hero-copy {
-    padding-top: calc(var(--hero-headline-size) * 0.94 + 2rem);
+  .hero-fit {
+    /* ~6.9% of the grid width: one line, ending just left of the arm */
+    --hero-headline-size: clamp(2.6rem, 6.9vw, 9rem);
+  }
+}
+
+@supports (font-size: 1cqw) {
+  @media (min-width: 1024px) {
+    .hero-fit {
+      --hero-headline-size: clamp(2.6rem, 6.9cqw, 9rem);
+    }
   }
 }
