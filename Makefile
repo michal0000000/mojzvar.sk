@@ -12,7 +12,7 @@ css:                ## Rebuild assets/css/tailwind.css from index.html
 	npm run build:css
 
 dev:                ## Tailwind watch + uvicorn --reload (http://localhost:$(PORT))
-	npm run dev
+	npm run dev -- --host 0.0.0.0 --port $(PORT)
 
 serve:              ## Run the server only (http://localhost:$(PORT))
 	./.venv/bin/uvicorn app.main:app --reload --host 0.0.0.0 --port $(PORT)
