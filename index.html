@@ -545,18 +545,8 @@
     <section
       id="efektor"
       aria-label="Univerzálny efektor"
-      class="cad-section-divider relative min-h-screen w-full flex flex-col justify-center py-12 lg:py-14 overflow-hidden scroll-mt-16"
+      class="cad-section-divider relative min-h-screen w-full flex flex-col justify-center lg:justify-start py-8 lg:py-0 lg:pt-12 overflow-hidden scroll-mt-16"
     >
-      <!-- Top-Left Title -->
-      <div class="w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14 mb-4 lg:mb-4 z-20">
-        <div class="font-mono text-[11px] sm:text-xs tracking-[0.12em] uppercase text-cad-slate mb-2.5">
-          ISO 9409-1 // MODULÁRNY SYSTÉM
-        </div>
-        <h2 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-[-0.035em] leading-[1.06] text-cad-ink">
-          Univerzálny efektor
-        </h2>
-      </div>
-
       <!-- Main Horizontal Assembly Stage -->
       <div
         id="assembly-stage"
@@ -584,6 +574,15 @@
 
         <!-- LEFT SIDE (~43%): 4 Side-View SolidWorks CAD SVG Attachments -->
         <div class="w-full lg:w-[43%] pl-6 sm:pl-10 lg:pl-14 pr-6 sm:pr-10 lg:pr-8 flex flex-col justify-start z-20">
+          <!-- Title lives in the left column so the render can use the full height -->
+          <div class="mb-8 lg:mb-10">
+            <div class="font-mono text-[11px] sm:text-xs tracking-[0.12em] uppercase text-cad-slate mb-2.5">
+              ISO 9409-1 // MODULÁRNY SYSTÉM
+            </div>
+            <h2 class="text-4xl sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.035em] leading-[1.06] text-cad-ink">
+              Univerzálny efektor
+            </h2>
+          </div>
           <div id="attachments-list" class="attachments-list flex flex-col gap-6 sm:gap-7 max-w-[450px]" role="list" aria-label="Dostupné nadstavce efektora">
             <!-- 01: Príruba ISO 9409-1-50-4-M6 -->
             <button
@@ -772,9 +771,9 @@
         </div>
 
         <!-- RIGHT SIDE (~57%, flush right): Robot head + Description below -->
-        <div class="w-full lg:w-[57%] flex flex-col items-end justify-center relative z-10">
-          <div id="robot-arm-wrapper" class="relative w-full overflow-hidden robot-arm-feather">
-            <div class="relative w-full aspect-[968/614] overflow-hidden lg:ml-auto lg:h-[58vh] lg:w-[calc(58vh*968/614)] lg:aspect-auto">
+        <div class="w-full lg:w-[57%] flex flex-col items-end justify-start relative z-10 lg:h-[calc(100vh-9rem)]">
+          <div id="robot-arm-wrapper" class="relative w-full flex justify-end lg:flex-1 lg:min-h-0">
+            <div class="relative w-full aspect-[818/618] overflow-hidden robot-arm-feather lg:ml-auto lg:h-full lg:w-auto lg:max-h-[calc(57vw/1.3236)] lg:aspect-[818/618]">
               <img
                 id="robot-arm-img"
                 src="assets/img/effector-flange.png"
@@ -788,7 +787,7 @@
               <div
                 id="robot-flange-target"
                 class="absolute pointer-events-none z-20"
-                style="left: 21.7%; top: 62.4%;"
+                style="left: 7.33%; top: 67.5%;"
                 aria-hidden="true"
               >
                 <span class="flange-pulse-ring absolute top-0 left-0 w-9 h-9 rounded-full border border-cad-lime/70"></span>
@@ -805,8 +804,8 @@
           </div>
 
           <!-- Description Panel directly beneath the robot head (Item 1 active by default) -->
-          <div class="w-full px-6 sm:px-10 lg:pl-16 lg:pr-14 mt-4 lg:mt-2 min-h-[112px]">
-            <div class="relative pt-5 border-t border-slate-900/15 max-w-[540px]">
+          <div class="w-full shrink-0 px-6 sm:px-10 lg:pl-16 lg:pr-14 mt-4 lg:mt-1 min-h-[96px]">
+            <div class="relative pt-4 border-t border-slate-900/15 max-w-[540px]">
               <span
                 id="desc-accent-tick"
                 class="absolute -top-[1.5px] left-0 w-10 h-[2.5px] bg-cad-lime transition-colors duration-300"
