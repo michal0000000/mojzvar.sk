@@ -191,6 +191,171 @@
   background-color: #f4f6f8;
 }
 
+/* SECTION 5: "Dôverujú nám" — full-bleed grey drafting band */
+.trusted-band {
+  position: relative;
+  width: 100%;
+  background-color: #e8ecf2;
+  background-image:
+    radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px),
+    linear-gradient(180deg, #edf0f5 0%, #e8ecf2 50%, #e3e8ef 100%);
+  background-size: 32px 32px, 100% 100%;
+  border-top: 1px solid #cbd5e1;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.trusted-container {
+  /* aligned to the page grid (1600 / 56px gutters) so the band sits in the
+     same column as the section titles above and below it */
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 56px 24px;
+  width: 100%;
+}
+
+.trust-headline {
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: #0f172a;
+  text-align: left;
+}
+
+.trust-divider {
+  width: 100%;
+  height: 1px;
+  background-color: rgba(15, 23, 42, 0.12);
+  margin: 28px 0;
+}
+
+/* 2 columns phone • 3x2 tablet • 6 columns desktop */
+.trust-logo-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  row-gap: 16px;
+}
+
+.trust-logo-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 10px;
+}
+
+/* open vertical hairline separators between columns */
+.trust-logo-slot:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 28px;
+  background-color: rgba(15, 23, 42, 0.1);
+}
+
+/* separators only between columns of the same row */
+.trust-logo-slot:nth-child(2n)::after {
+  display: none;
+}
+
+/* real marks arrive as flat JPEGs on white: multiply drops the plate into the
+   grey band instead of painting a white box. Seal gets more height than the
+   wordmark so both read at the same optical weight. */
+.trust-logo-img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 50px;
+  mix-blend-mode: multiply;
+}
+.trust-logo-seal {
+  max-height: 64px;
+}
+.trust-logo-word {
+  max-height: 50px;
+}
+/* this file is a tight crop of a much larger wordmark, so its letters are
+   optically far heavier than the seals — hold it down to match the row */
+.trust-logo-wide {
+  max-height: 30px;
+}
+
+.trust-caption {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+@media (min-width: 561px) {
+  .trusted-container {
+    padding: 68px 40px;
+  }
+  .trust-divider {
+    margin: 36px 0;
+  }
+  .trust-logo-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 20px;
+  }
+  .trust-logo-slot {
+    padding: 18px 14px;
+  }
+  .trust-logo-slot:nth-child(2n)::after {
+    display: block;
+  }
+  .trust-logo-slot:nth-child(3n)::after {
+    display: none;
+  }
+  .trust-caption {
+    margin-top: 36px;
+    padding-top: 24px;
+    font-size: 12px;
+  }
+  .trust-logo-seal {
+    max-height: 76px;
+  }
+  .trust-logo-word {
+    max-height: 58px;
+  }
+  .trust-logo-wide {
+    max-height: 36px;
+  }
+}
+
+@media (min-width: 961px) {
+  .trusted-container {
+    padding: 80px 56px;
+  }
+  .trust-logo-seal {
+    max-height: 88px;
+  }
+  .trust-logo-word {
+    max-height: 66px;
+  }
+  .trust-logo-wide {
+    max-height: 42px;
+  }
+  .trust-logo-row {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: 0;
+  }
+  .trust-logo-slot:nth-child(2n)::after,
+  .trust-logo-slot:nth-child(3n)::after {
+    display: block;
+  }
+}
+
 /* Prevent text selection during touch drag */
 .no-select {
   user-select: none;
