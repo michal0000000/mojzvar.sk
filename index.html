@@ -547,6 +547,16 @@
       aria-label="Univerzálny efektor"
       class="cad-section-divider relative min-h-screen w-full flex flex-col justify-center lg:justify-start py-8 lg:py-0 lg:pt-12 overflow-hidden scroll-mt-16"
     >
+      <!-- Mobile title (desktop shows it inside the left column) -->
+      <div class="lg:hidden w-full px-6 sm:px-10 mb-6">
+        <div class="font-mono text-[11px] sm:text-xs tracking-[0.12em] uppercase text-cad-slate mb-2.5">
+          ISO 9409-1 // MODULÁRNY SYSTÉM
+        </div>
+        <h2 class="text-4xl sm:text-5xl font-bold tracking-[-0.035em] leading-[1.06] text-cad-ink">
+          Univerzálny efektor
+        </h2>
+      </div>
+
       <!-- Main Horizontal Assembly Stage -->
       <div
         id="assembly-stage"
@@ -575,7 +585,7 @@
         <!-- LEFT SIDE (~43%): 4 Side-View SolidWorks CAD SVG Attachments -->
         <div class="w-full lg:w-[43%] pl-6 sm:pl-10 lg:pl-14 pr-6 sm:pr-10 lg:pr-8 flex flex-col justify-start z-20">
           <!-- Title lives in the left column so the render can use the full height -->
-          <div class="mb-8 lg:mb-10">
+          <div class="hidden lg:block mb-10">
             <div class="font-mono text-[11px] sm:text-xs tracking-[0.12em] uppercase text-cad-slate mb-2.5">
               ISO 9409-1 // MODULÁRNY SYSTÉM
             </div>
