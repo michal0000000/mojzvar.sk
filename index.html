@@ -548,7 +548,7 @@
       class="cad-section-divider relative min-h-screen w-full flex flex-col justify-center py-12 lg:py-14 overflow-hidden scroll-mt-16"
     >
       <!-- Top-Left Title -->
-      <div class="w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14 mb-5 lg:mb-6 z-20">
+      <div class="w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14 mb-4 lg:mb-4 z-20">
         <div class="font-mono text-[11px] sm:text-xs tracking-[0.12em] uppercase text-cad-slate mb-2.5">
           ISO 9409-1 // MODULÁRNY SYSTÉM
         </div>
@@ -774,13 +774,13 @@
         <!-- RIGHT SIDE (~57%, flush right): Robot head + Description below -->
         <div class="w-full lg:w-[57%] flex flex-col items-end justify-center relative z-10">
           <div id="robot-arm-wrapper" class="relative w-full overflow-hidden robot-arm-feather">
-            <div class="relative w-full aspect-[16/10] sm:aspect-[16/9.5] lg:aspect-auto lg:h-[54vh] overflow-hidden">
+            <div class="relative w-full aspect-[968/614] overflow-hidden lg:ml-auto lg:h-[58vh] lg:w-[calc(58vh*968/614)] lg:aspect-auto">
               <img
                 id="robot-arm-img"
                 src="assets/img/effector-flange.png"
                 alt="Hlavica open-source zváracieho robota s ISO prírubou"
                 draggable="false"
-                class="absolute right-0 w-full h-[112%] -top-[9%] object-cover object-right select-none pointer-events-none"
+                class="block w-full h-full object-contain select-none pointer-events-none"
                 style="filter: brightness(1.03) contrast(1.03);"
               />
 
@@ -788,7 +788,7 @@
               <div
                 id="robot-flange-target"
                 class="absolute pointer-events-none z-20"
-                style="left: 21%; top: 63%;"
+                style="left: 21.7%; top: 62.4%;"
                 aria-hidden="true"
               >
                 <span class="flange-pulse-ring absolute top-0 left-0 w-9 h-9 rounded-full border border-cad-lime/70"></span>
@@ -805,7 +805,7 @@
           </div>
 
           <!-- Description Panel directly beneath the robot head (Item 1 active by default) -->
-          <div class="w-full px-6 sm:px-10 lg:pl-16 lg:pr-14 mt-4 lg:mt-2 min-h-[130px]">
+          <div class="w-full px-6 sm:px-10 lg:pl-16 lg:pr-14 mt-4 lg:mt-2 min-h-[112px]">
             <div class="relative pt-5 border-t border-slate-900/15 max-w-[540px]">
               <span
                 id="desc-accent-tick"
