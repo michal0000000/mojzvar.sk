@@ -31,7 +31,13 @@ make dev         # Tailwind watch + server s reloadom → http://localhost:8090
 
 `npm run dev` spúšťa dve veci naraz: `tailwindcss --watch` (prebuildí CSS pri zmene
 `index.html`) a `uvicorn --reload`. Samotný server: `npm run serve`.
-Port 8090 (8080 zaberá newsss log-telegram-service). Zmena: `PORT=9000 make serve`.
+Port 8090 (8080 zaberá newsss log-telegram-service). Iný port/host cez premenné —
+argumenty za `--` idú do `concurrently`, nie do servera:
+
+```bash
+PORT=5555 npm run dev
+PORT=5555 HOST=0.0.0.0 npm run serve
+```
 
 ## Docker
 
