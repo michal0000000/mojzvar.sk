@@ -1,0 +1,200 @@
+/* Page-specific styles for the OPENWELD R1 page.
+   (Custom CAD look: viewport background, lens, carousel, spec table.) */
+/* Global SolidWorks-like studio viewport background */
+.solidworks-bg {
+  background: linear-gradient(
+    180deg,
+    #eef2f6 0%,
+    #f6f8fb 14%,
+    #ffffff 38%,
+    #ffffff 100%
+  );
+  background-attachment: fixed;
+}
+
+/* Section subtle SolidWorks divider */
+.cad-section-divider {
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+/* Seamless edge feathering for CAD renders & GIF */
+.cad-image-feather {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, black 4.5%, black 95.5%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 4%, black 94%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, black 4.5%, black 95.5%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 4%, black 94%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Edge feathering for Section 3 robot arm (right edge stays 100% solid & flush) */
+.robot-arm-feather {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, black 7%, black 100%),
+    linear-gradient(to bottom, transparent 0%, black 6%, black 92%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, black 7%, black 100%),
+    linear-gradient(to bottom, transparent 0%, black 6%, black 92%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Active nav link indicator */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background-color: #111315;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link.is-active {
+  color: #111315;
+}
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+/* SECTION 1: CAD Lens & Hotspot Pulse */
+@keyframes cadPulse {
+  0% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.75; }
+  70% { transform: translate(-50%, -50%) scale(2.15); opacity: 0; }
+  100% { transform: translate(-50%, -50%) scale(2.15); opacity: 0; }
+}
+.cad-pulse-ring {
+  animation: cadPulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.lens-shell {
+  box-shadow:
+    0 20px 44px -12px rgba(17, 19, 21, 0.24),
+    0 4px 12px -2px rgba(17, 19, 21, 0.12),
+    inset 0 0 0 1.5px rgba(17, 19, 21, 0.85),
+    inset 0 0 0 4px rgba(255, 255, 255, 0.6);
+  will-change: transform, opacity;
+}
+.lens-glass-sheen {
+  background: radial-gradient(
+    circle at 30% 24%,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.05) 36%,
+    rgba(15, 23, 42, 0.03) 76%,
+    rgba(15, 23, 42, 0.1) 100%
+  );
+}
+.lens-cad-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.leader-path {
+  transition: opacity 160ms ease;
+}
+
+/* SECTION 2: Carousel Transitions */
+.carousel-slide {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  pointer-events: none;
+  transition:
+    opacity 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.carousel-slide.is-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+.tab-indicator {
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tab-btn[aria-selected="true"] .tab-indicator {
+  transform: scaleY(1);
+}
+@keyframes gentleDown {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+.animate-gentle-down {
+  animation: gentleDown 2.2s ease-in-out infinite;
+}
+
+/* SECTION 3: Effector Attachments */
+.attachment-item {
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease;
+  transform-origin: right center;
+}
+.attachments-list.has-active .attachment-item:not(.is-active) {
+  opacity: 0.48;
+}
+.attachment-item.is-active {
+  transform: scale(1.11) translateX(10px);
+  opacity: 1;
+}
+@keyframes flangePulse {
+  0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.7; }
+  70% { transform: translate(-50%, -50%) scale(1.65); opacity: 0; }
+  100% { transform: translate(-50%, -50%) scale(1.65); opacity: 0; }
+}
+.flange-pulse-ring {
+  animation: flangePulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.desc-content {
+  transition:
+    opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.desc-content.is-switching {
+  opacity: 0;
+  transform: translateY(5px);
+}
+
+/* SECTION 4: Spec Table & GIF */
+#robot-gif {
+  opacity: 0;
+  transition: opacity 360ms ease;
+}
+#robot-gif.is-loaded {
+  opacity: 1;
+}
+.spec-table {
+  border-collapse: collapse;
+  border: 2px solid #111315;
+  background-color: #ffffff;
+}
+.spec-table th,
+.spec-table td {
+  border: 1.5px solid #111315;
+}
+.spec-table thead tr {
+  border-bottom: 2px solid #111315;
+}
+.spec-table tfoot tr {
+  border-top: 2px solid #111315;
+}
+.spec-row {
+  transition: background-color 140ms ease;
+}
+.spec-row:hover {
+  background-color: #f4f6f8;
+}
+
+/* Prevent text selection during touch drag */
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}

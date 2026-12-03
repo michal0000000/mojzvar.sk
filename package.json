@@ -1,0 +1,15 @@
+{
+  "name": "openweld-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OPENWELD // R1 product page — static site",
+  "scripts": {
+    "build": "npm run build:css",
+    "build:css": "tailwindcss -i ./src/input.css -o ./assets/css/tailwind.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./assets/css/tailwind.css --watch",
+    "serve": "python3 -m http.server 8080"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

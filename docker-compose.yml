@@ -1,0 +1,8 @@
+services:
+  openweld:
+    build: .
+    image: openweld-site:local
+    container_name: openweld-site
+    ports:
+      - "8090:8080"
+    restart: unless-stopped

@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="sk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OPENWELD // R1 — Prvý open-source zvárací robot</title>
+
+  <meta name="description" content="OPENWELD R1 - prvý open-source zvárací robot. 6 osí, 42 tlačených dielov, štandardné metrické skrutky, otvorený STEP a STL balík." />
+  <meta name="theme-color" content="#111315" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="sk_SK" />
+  <meta property="og:title" content="OPENWELD // R1 — Prvý open-source zvárací robot" />
+  <meta property="og:description" content="6 osí, 42 tlačených dielov, štandardné metrické skrutky. Celý návrh otvorený." />
+  <meta property="og:image" content="assets/img/robot-cad.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <!-- Stylesheets: self-hosted fonts, compiled Tailwind, page-specific CSS -->
+  <link rel="preload" href="assets/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/img/robot-cad.png" as="image" />
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+</head>
+<body class="solidworks-bg text-cad-ink font-sans antialiased selection:bg-cad-lime/20 selection:text-cad-ink overflow-x-hidden">
+
+  <!-- ========================================================================= -->
+  <!-- HEADER (HLAVIČKA) — Sticky Minimal CAD Navigation Bar                     -->
+  <!-- ========================================================================= -->
+  <header
+    class="fixed top-0 inset-x-0 z-50 h-16 bg-[#f6f8fb]/82 backdrop-blur-md border-b border-slate-900/10"
+  >
+    <div class="w-full max-w-[1600px] h-full mx-auto px-6 sm:px-10 lg:px-14 flex items-center justify-between gap-4">
+      <!-- Left: Minimalist Technical Wordmark -->
+      <a href="#hero" class="inline-flex items-center gap-2.5 group focus:outline-none">
+        <svg
+          viewBox="0 0 24 24"
+          class="w-5 h-5 text-cad-ink transition-transform duration-300 group-hover:rotate-90"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="6" />
+          <line x1="12" y1="2" x2="12" y2="7" />
+          <line x1="12" y1="17" x2="12" y2="22" />
+          <line x1="2" y1="12" x2="7" y2="12" />
+          <line x1="17" y1="12" x2="22" y2="12" />
+          <circle cx="12" cy="12" r="1.4" fill="#84A92C" stroke="none" />
+        </svg>
+        <span class="font-sans font-bold tracking-[-0.02em] text-[15px] text-cad-ink">
+          OPENWELD <span class="font-mono font-medium text-cad-slate">// R1</span>
+        </span>
+      </a>
+
+      <!-- Center: Desktop Section Links -->
+      <nav aria-label="Hlavná navigácia" class="hidden md:flex items-center gap-8">
+        <a
+          href="#hero"
+          data-nav-link="hero"
+          class="nav-link is-active text-[13.5px] font-medium text-cad-slate hover:text-cad-ink transition-colors"
+        >
+          Prehľad
+        </a>
+        <a
+          href="#konstrukcia"
+          data-nav-link="konstrukcia"
+          class="nav-link text-[13.5px] font-medium text-cad-slate hover:text-cad-ink transition-colors"
+        >
+          Konštrukcia
+        </a>
+        <a
+          href="#efektor"
+          data-nav-link="efektor"
+          class="nav-link text-[13.5px] font-medium text-cad-slate hover:text-cad-ink transition-colors"
+        >
+          Efektor
+        </a>
+        <a
+          href="#parametre"
+          data-nav-link="parametre"
+          class="nav-link text-[13.5px] font-medium text-cad-slate hover:text-cad-ink transition-colors"
+        >
+          Parametre
+        </a>
+      </nav>
+
+      <!-- Right: Sharp Technical CTA + Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          data-open-modal
+          class="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-cad-ink text-white font-mono text-[12px] font-medium tracking-[0.03em] border border-cad-ink hover:bg-white hover:text-cad-ink transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cad-ink/30"
+        >
+          <span>Stiahnuť .STL / BOM</span>
+          <span aria-hidden="true" class="text-cad-lime">↓</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Otvoriť menu"
+          aria-expanded="false"
+          class="md:hidden w-10 h-10 inline-flex items-center justify-center border border-slate-900/15 bg-white/80 text-cad-ink focus:outline-none"
+        >
+          <svg id="mobile-icon-open" viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg id="mobile-icon-close" viewBox="0 0 24 24" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.75">
+            <line x1="5" y1="5" x2="19" y2="19" />
+            <line x1="19" y1="5" x2="5" y2="19" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div
+      id="mobile-menu"
+      class="hidden md:hidden bg-white/95 backdrop-blur-md border-b border-slate-900/10 px-6 py-4 space-y-3"
+    >
+      <a href="#hero" class="mobile-nav-link block py-1.5 text-sm font-medium text-cad-ink">Prehľad</a>
+      <a href="#konstrukcia" class="mobile-nav-link block py-1.5 text-sm font-medium text-cad-ink">Konštrukcia</a>
+      <a href="#efektor" class="mobile-nav-link block py-1.5 text-sm font-medium text-cad-ink">Efektor</a>
+      <a href="#parametre" class="mobile-nav-link block py-1.5 text-sm font-medium text-cad-ink">Parametre</a>
+      <button
+        type="button"
+        data-open-modal
+        class="w-full mt-2 px-4 py-2.5 bg-cad-ink text-white font-mono text-xs tracking-[0.04em] text-center"
+      >
+        Stiahnuť .STL / BOM ↓
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================= -->
+    <!-- SECTION 1: HERO (`#hero`) — CAD Magnifier & Magnetic STL Callouts       -->
+    <!-- ======================================================================= -->
+    <section
+      id="hero"
+      class="relative min-h-screen w-full flex items-center justify-center pt-20 pb-12 lg:py-0 px-6 sm:px-10 lg:px-14 scroll-mt-16"
+    >
+      <div class="w-full max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <!-- LEFT COLUMN (~40%) -->
+        <div class="lg:col-span-5 flex flex-col justify-center items-start z-10 lg:pr-6">
+          <h1 class="text-4xl sm:text-5xl lg:text-[3.75rem] xl:text-[4.25rem] font-bold tracking-[-0.035em] leading-[1.04] text-cad-ink">
+            Pozri sa zblízka.
+          </h1>
+
+          <p class="mt-6 text-lg sm:text-xl lg:text-[1.28rem] font-normal leading-[1.6] text-cad-muted max-w-[34rem]">
+            Priemyselné zváranie bez priemyselného rozpočtu. Prvý open-source zvárací robot.
+          </p>
+
+          <div class="mt-8 inline-flex items-center gap-2.5 font-mono text-[11px] sm:text-xs tracking-[0.06em] uppercase text-cad-slate">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cad-lime opacity-60"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-cad-lime"></span>
+            </span>
+            <span>[ HÝB KURZOROM PRE CAD LUPU // 2.5× ZOOM ]</span>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN (~60%): Interactive Robot Render & Precision Magnifier -->
+        <div class="lg:col-span-7 relative flex items-center justify-center w-full">
+          <div
+            id="cad-stage"
+            class="relative inline-block max-w-full no-select cursor-crosshair touch-none"
+            aria-label="Interaktívny CAD náhľad zváracieho robota"
+          >
+            <div id="img-crop-frame" class="relative inline-block max-w-full overflow-hidden cad-image-feather">
+              <img
+                id="base-robot-img"
+                src="assets/img/robot-cad.png"
+                width="1138"
+                height="771"
+                decoding="async"
+                fetchpriority="high"
+                alt="Open-source zvárací robot — 3D CAD bočný pohľad"
+                draggable="false"
+                class="block max-w-full h-auto pointer-events-none select-none"
+              />
+            </div>
+
+            <!-- Subtle CAD Target Markers for the 5 key STL components -->
+            <div id="hotspot-markers" class="absolute inset-0 pointer-events-none z-10"></div>
+
+            <!-- SVG Technical Leader Line Overlay -->
+            <svg
+              id="leader-svg"
+              class="absolute inset-0 w-full h-full overflow-visible pointer-events-none z-30"
+              aria-hidden="true"
+            >
+              <circle id="leader-anchor-pulse" cx="0" cy="0" r="9" fill="none" stroke="#84A92C" stroke-width="1" opacity="0" />
+              <circle id="leader-anchor-outer" cx="0" cy="0" r="4.5" fill="#ffffff" stroke="#111315" stroke-width="1.25" opacity="0" />
+              <circle id="leader-anchor-core" cx="0" cy="0" r="1.8" fill="#84A92C" opacity="0" />
+              <path
+                id="leader-line"
+                d=""
+                fill="none"
+                stroke="#111315"
+                stroke-width="1.15"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+                class="leader-path"
+                opacity="0"
+              />
+            </svg>
+
+            <!-- Floating STL Technical Callout Label -->
+            <div
+              id="stl-callout"
+              class="absolute top-0 left-0 z-40 pointer-events-none opacity-0 transition-opacity duration-150"
+            >
+              <div class="inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-sm border border-slate-900/20 px-2.5 py-1 shadow-sm whitespace-nowrap font-mono text-[11px] sm:text-[12px] tracking-[-0.01em]">
+                <span id="stl-filename" class="font-semibold text-cad-ink"></span>
+                <span class="text-slate-300 select-none">//</span>
+                <span id="stl-material" class="font-medium text-cad-lime"></span>
+                <span class="text-slate-300 select-none">//</span>
+                <span id="stl-meta" class="text-slate-600"></span>
+              </div>
+            </div>
+
+            <!-- Circular High-Precision CAD Magnifying Lens -->
+            <div
+              id="cad-lens"
+              class="lens-shell absolute top-0 left-0 w-[204px] h-[204px] rounded-full overflow-hidden pointer-events-none z-20 opacity-0 transition-opacity duration-150 bg-white"
+            >
+              <img
+                id="zoom-robot-img"
+                src="assets/img/robot-cad.png"
+                alt=""
+                draggable="false"
+                class="absolute top-0 left-0 max-w-none pointer-events-none select-none"
+                style="filter: contrast(1.08) saturate(1.08);"
+              />
+              <div id="lens-grid" class="lens-cad-grid absolute inset-0 pointer-events-none"></div>
+              <div class="lens-glass-sheen absolute inset-0 pointer-events-none"></div>
+
+              <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 220 220" aria-hidden="true">
+                <circle cx="110" cy="110" r="104" fill="none" stroke="rgba(15, 23, 42, 0.22)" stroke-width="0.75" stroke-dasharray="2 5.45" />
+                <g stroke="rgba(15, 23, 42, 0.55)" stroke-width="1">
+                  <line x1="110" y1="4" x2="110" y2="12" />
+                  <line x1="110" y1="208" x2="110" y2="216" />
+                  <line x1="4" y1="110" x2="12" y2="110" />
+                  <line x1="208" y1="110" x2="216" y2="110" />
+                </g>
+                <g id="lens-crosshair" stroke="rgba(17, 19, 21, 0.65)" stroke-width="0.9">
+                  <line x1="110" y1="86" x2="110" y2="103" />
+                  <line x1="110" y1="117" x2="110" y2="134" />
+                  <line x1="86" y1="110" x2="103" y2="110" />
+                  <line x1="117" y1="110" x2="134" y2="110" />
+                  <circle cx="110" cy="110" r="5" fill="none" stroke-width="0.9" />
+                </g>
+              </svg>
+
+              <div class="absolute bottom-3.5 left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none">
+                <div
+                  id="lens-zone-badge"
+                  class="px-2 py-0.5 bg-cad-ink/85 text-white font-mono text-[9.5px] tracking-[0.06em] uppercase whitespace-nowrap"
+                >
+                  ZÓNA: RAMENO
+                </div>
+                <div
+                  id="lens-coords"
+                  class="mt-0.5 px-1.5 py-0.2 bg-white/85 text-slate-800 font-mono text-[8.5px] tracking-[0.03em] whitespace-nowrap"
+                >
+                  X: 0.50 Y: 0.50 · 2.5×
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- SECTION 2: CAROUSEL (`#konstrukcia`) — Ako to celé drží pokope          -->
+    <!-- ======================================================================= -->
+    <section
+      id="konstrukcia"
+      aria-label="Ako to celé drží pokope"
+      class="cad-section-divider relative min-h-screen w-full flex items-center px-6 sm:px-10 lg:px-14 py-16 lg:py-0 scroll-mt-16"
+    >
+      <div class="w-full max-w-[1600px] mx-auto flex flex-col lg:flex-row items-stretch lg:items-center gap-10 lg:gap-12">
+        <!-- LEFT COLUMN (~26%, max-w-320px): Compact controller -->
+        <div class="w-full lg:w-[26%] lg:max-w-[320px] shrink-0 flex flex-col justify-center z-20">
+          <div class="font-mono text-[11px] tracking-[0.12em] text-cad-slate mb-3">
+            <span id="slide-current" class="text-cad-ink font-semibold">01</span>
+            <span class="mx-1 text-cad-ink/30">/</span>
+            <span>04</span>
+          </div>
+
+          <h2 class="text-[1.65rem] sm:text-[1.85rem] font-semibold tracking-[-0.03em] leading-[1.15] text-cad-ink">
+            Ako to celé drží pokope
+          </h2>
+
+          <div
+            role="tablist"
+            aria-label="Konštrukčné celky robota"
+            class="mt-8 border-t border-slate-900/10 divide-y divide-slate-900/10"
+          >
+            <button
+              id="tab-0"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-index="0"
+              class="tab-btn group relative w-full text-left py-3.5 pl-3.5 pr-1 flex items-center justify-between transition-colors duration-200 focus:outline-none"
+            >
+              <span class="tab-indicator absolute left-0 top-2.5 bottom-2.5 w-[2px] bg-cad-ink"></span>
+              <span class="flex items-baseline gap-3">
+                <span class="font-mono text-[11px] tracking-[0.06em] text-cad-slate/80 group-aria-selected:text-cad-ink">01</span>
+                <span class="text-[14px] sm:text-[15px] font-medium text-cad-slate group-hover:text-cad-ink group-aria-selected:text-cad-ink group-aria-selected:font-semibold transition-colors">
+                  Štandardné skrutky
+                </span>
+              </span>
+            </button>
+
+            <button
+              id="tab-1"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-index="1"
+              class="tab-btn group relative w-full text-left py-3.5 pl-3.5 pr-1 flex items-center justify-between transition-colors duration-200 focus:outline-none"
+            >
+              <span class="tab-indicator absolute left-0 top-2.5 bottom-2.5 w-[2px] bg-cad-ink"></span>
+              <span class="flex items-baseline gap-3">
+                <span class="font-mono text-[11px] tracking-[0.06em] text-cad-slate/80 group-aria-selected:text-cad-ink">02</span>
+                <span class="text-[14px] sm:text-[15px] font-medium text-cad-slate group-hover:text-cad-ink group-aria-selected:text-cad-ink group-aria-selected:font-semibold transition-colors">
+                  Nosné zvary
+                </span>
+              </span>
+            </button>
+
+            <button
+              id="tab-2"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-index="2"
+              class="tab-btn group relative w-full text-left py-3.5 pl-3.5 pr-1 flex items-center justify-between transition-colors duration-200 focus:outline-none"
+            >
+              <span class="tab-indicator absolute left-0 top-2.5 bottom-2.5 w-[2px] bg-cad-ink"></span>
+              <span class="flex items-baseline gap-3">
+                <span class="font-mono text-[11px] tracking-[0.06em] text-cad-slate/80 group-aria-selected:text-cad-ink">03</span>
+                <span class="text-[14px] sm:text-[15px] font-medium text-cad-slate group-hover:text-cad-ink group-aria-selected:text-cad-ink group-aria-selected:font-semibold transition-colors">
+                  Vedenie káblov
+                </span>
+              </span>
+            </button>
+
+            <button
+              id="tab-3"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-index="3"
+              class="tab-btn group relative w-full text-left py-3.5 pl-3.5 pr-1 flex items-center justify-between transition-colors duration-200 focus:outline-none"
+            >
+              <span class="tab-indicator absolute left-0 top-2.5 bottom-2.5 w-[2px] bg-cad-ink"></span>
+              <span class="flex items-baseline gap-3">
+                <span class="font-mono text-[11px] tracking-[0.06em] text-cad-slate/80 group-aria-selected:text-cad-ink">04</span>
+                <span class="text-[14px] sm:text-[15px] font-medium text-cad-slate group-hover:text-cad-ink group-aria-selected:text-cad-ink group-aria-selected:font-semibold transition-colors">
+                  Univerzálny efektor
+                </span>
+              </span>
+              <span
+                aria-hidden="true"
+                class="font-mono text-xs text-cad-slate/70 group-hover:text-cad-ink transition-transform duration-200 group-hover:translate-y-0.5"
+              >
+                ↓
+              </span>
+            </button>
+          </div>
+
+          <div class="mt-7 flex items-center gap-2">
+            <button
+              id="btn-prev"
+              type="button"
+              aria-label="Predchádzajúca položka"
+              class="w-9 h-9 border border-slate-900/15 bg-white/70 hover:bg-cad-ink hover:text-white hover:border-cad-ink flex items-center justify-center font-mono text-xs text-cad-ink transition-colors duration-200"
+            >
+              ←
+            </button>
+            <button
+              id="btn-next"
+              type="button"
+              aria-label="Ďalšia položka"
+              class="w-9 h-9 border border-slate-900/15 bg-white/70 hover:bg-cad-ink hover:text-white hover:border-cad-ink flex items-center justify-center font-mono text-xs text-cad-ink transition-colors duration-200"
+            >
+              →
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN (~74%): Dominant, completely borderless photo stage -->
+        <div class="w-full lg:flex-1 relative">
+          <div id="carousel-stage" class="relative w-full min-h-[460px] sm:min-h-[560px] lg:h-[80vh]">
+            <!-- Slide 1: Štandardné skrutky (bottom dead space) -->
+            <article
+              class="carousel-slide is-active absolute inset-0 flex flex-col sm:block"
+              data-slide="0"
+              role="tabpanel"
+              aria-labelledby="tab-0"
+            >
+              <div class="relative w-full h-[250px] sm:h-full overflow-hidden cad-image-feather">
+                <img
+                  src="assets/img/base-screws.png"
+                  width="1822"
+                  height="862"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Štandardné metrické skrutky na základni robota"
+                  draggable="false"
+                  class="w-full h-full object-cover scale-[1.07] origin-center select-none pointer-events-none"
+                  style="object-position: 52% 16%;"
+                />
+              </div>
+
+              <div class="relative sm:absolute sm:inset-x-0 sm:bottom-[6%] sm:h-[40%] flex flex-col items-start sm:items-center justify-center pt-5 sm:pt-0 sm:px-10 text-left sm:text-center z-20">
+                <div aria-hidden="true" class="hidden sm:flex flex-col items-center mb-3.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-cad-ink/80"></span>
+                  <span class="w-px h-10 bg-cad-ink/30"></span>
+                </div>
+                <span class="font-mono text-[11px] tracking-[0.11em] uppercase text-cad-slate">01 // METRICKÝ ŠTANDARD</span>
+                <p class="mt-2.5 text-[15px] sm:text-[17px] lg:text-[18px] leading-[1.6] font-normal text-cad-ink max-w-[48ch]">
+                  Žiadne proprietárne bity ani servisný monopol. Celý robot drží na bežných metrických skrutkách z najbližšieho železiarstva.
+                </p>
+              </div>
+            </article>
+
+            <!-- Slide 2: Nosné zvary (right V-space) -->
+            <article
+              class="carousel-slide absolute inset-0 flex flex-col sm:block"
+              data-slide="1"
+              role="tabpanel"
+              aria-labelledby="tab-1"
+              aria-hidden="true"
+            >
+              <div class="relative w-full h-[250px] sm:h-full overflow-hidden cad-image-feather">
+                <img
+                  src="assets/img/welds.png"
+                  width="1315"
+                  height="841"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Nosné oceľové zvary konštrukcie"
+                  draggable="false"
+                  class="w-full h-full object-cover scale-[1.04] origin-center select-none pointer-events-none"
+                  style="object-position: 34% 50%;"
+                />
+              </div>
+
+              <div class="relative sm:absolute sm:top-1/2 sm:-translate-y-1/2 sm:left-[44%] sm:right-[4%] flex items-center pt-5 sm:pt-0 z-20">
+                <div aria-hidden="true" class="hidden md:flex items-center mr-5 shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-cad-ink/80"></span>
+                  <span class="h-px w-12 lg:w-16 bg-cad-ink/30"></span>
+                </div>
+                <div class="max-w-[36ch]">
+                  <span class="font-mono text-[11px] tracking-[0.11em] uppercase text-cad-slate">02 // OCEĽOVÁ KONŠTRUKCIA</span>
+                  <p class="mt-2.5 text-[15px] sm:text-[17px] lg:text-[18px] leading-[1.6] font-normal text-cad-ink">
+                    Kde filament končí, začína oceľ. Kľúčové spoje sú poctivo zvarené – lebo 3D tlač má limity a my rešpektujeme fyziku.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 3: Vedenie káblov (right space) -->
+            <article
+              class="carousel-slide absolute inset-0 flex flex-col sm:block"
+              data-slide="2"
+              role="tabpanel"
+              aria-labelledby="tab-2"
+              aria-hidden="true"
+            >
+              <div class="relative w-full h-[250px] sm:h-full overflow-hidden cad-image-feather">
+                <img
+                  src="assets/img/cable-routing.png"
+                  width="1653"
+                  height="842"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Vytlačené energetické reťaze a vedenie káblov"
+                  draggable="false"
+                  class="w-full h-full object-cover scale-[1.08] origin-center select-none pointer-events-none"
+                  style="object-position: 46% 54%;"
+                />
+              </div>
+
+              <div class="relative sm:absolute sm:top-1/2 sm:-translate-y-1/2 sm:left-[52%] sm:right-[4%] flex items-center pt-5 sm:pt-0 z-20">
+                <div aria-hidden="true" class="hidden md:flex items-center mr-5 shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-cad-ink/80"></span>
+                  <span class="h-px w-10 lg:w-14 bg-cad-ink/30"></span>
+                </div>
+                <div class="max-w-[36ch]">
+                  <span class="font-mono text-[11px] tracking-[0.11em] uppercase text-cad-slate">03 // ENERGETICKÉ REŤAZE</span>
+                  <p class="mt-2.5 text-[15px] sm:text-[17px] lg:text-[18px] leading-[1.6] font-normal text-cad-ink">
+                    Vytlačené energetické reťaze a čisté vnútorné kanály. Káble tam, kde patria, nie priamo pod horákom.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 4: Univerzálny efektor — Transition prompt to #efektor -->
+            <article
+              class="carousel-slide absolute inset-0 flex items-center justify-center px-4 sm:px-12"
+              data-slide="3"
+              role="tabpanel"
+              aria-labelledby="tab-3"
+              aria-hidden="true"
+            >
+              <div class="max-w-[46ch] text-left sm:text-center flex flex-col items-start sm:items-center">
+                <span class="font-mono text-[11px] tracking-[0.12em] uppercase text-cad-slate">
+                  04 // ISO 9409 / ĎALŠIA SEKCIA
+                </span>
+                <h3 class="mt-4 text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.03em] leading-[1.1] text-cad-ink">
+                  Univerzálny efektor
+                </h3>
+                <p class="mt-5 text-[16px] sm:text-[18px] lg:text-[19px] leading-[1.6] font-normal text-cad-muted">
+                  Kompatibilný s akýmkoľvek štandardným horákom. Chýba ti adaptér? Za 45 minút si ho vytlačíš.
+                </p>
+                <a
+                  href="#efektor"
+                  class="mt-9 inline-flex items-center gap-2.5 px-5 py-2.5 border border-cad-ink text-cad-ink hover:bg-cad-ink hover:text-white font-mono text-xs tracking-[0.06em] uppercase transition-colors duration-200"
+                >
+                  <span class="animate-gentle-down inline-block">↓</span>
+                  <span>Prejsť na Univerzálny efektor</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- SECTION 3: UNIVERZÁLNY EFEKTOR (`#efektor`)                             -->
+    <!-- ======================================================================= -->
+    <section
+      id="efektor"
+      aria-label="Univerzálny efektor"
+      class="cad-section-divider relative min-h-screen w-full flex flex-col justify-center py-16 lg:py-20 overflow-hidden scroll-mt-16"
+    >
+      <!-- Top-Left Title -->
+      <div class="w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14 mb-8 lg:mb-4 z-20">
+        <div class="font-mono text-[11px] sm:text-xs tracking-[0.12em] uppercase text-cad-slate mb-2.5">
+          ISO 9409-1 // MODULÁRNY SYSTÉM
+        </div>
+        <h2 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-[-0.035em] leading-[1.06] text-cad-ink">
+          Univerzálny efektor
+        </h2>
+      </div>
+
+      <!-- Main Horizontal Assembly Stage -->
+      <div
+        id="assembly-stage"
+        class="relative w-full flex flex-col-reverse lg:flex-row items-stretch lg:items-center justify-between gap-10 lg:gap-0"
+      >
+        <!-- Dynamic Stepped CAD Alignment Line SVG -->
+        <svg
+          id="alignment-overlay"
+          class="hidden lg:block absolute inset-0 w-full h-full pointer-events-none z-30 overflow-visible"
+          aria-hidden="true"
+        >
+          <path
+            id="alignment-path"
+            d=""
+            fill="none"
+            stroke="#111315"
+            stroke-width="1.25"
+            stroke-dasharray="5 4"
+            stroke-linecap="square"
+            opacity="0"
+          />
+          <circle id="alignment-dot-start" cx="0" cy="0" r="3.2" fill="#84A92C" stroke="#111315" stroke-width="1" opacity="0" />
+          <circle id="alignment-dot-end" cx="0" cy="0" r="3.5" fill="#ffffff" stroke="#111315" stroke-width="1.35" opacity="0" />
+        </svg>
+
+        <!-- LEFT SIDE (~43%): 4 Side-View SolidWorks CAD SVG Attachments -->
+        <div class="w-full lg:w-[43%] pl-6 sm:pl-10 lg:pl-14 pr-6 sm:pr-10 lg:pr-8 flex flex-col justify-center z-20">
+          <div id="attachments-list" class="attachments-list flex flex-col gap-6 sm:gap-7" role="list" aria-label="Dostupné nadstavce efektora">
+            <!-- 01: Príruba ISO 9409-1-50-4-M6 -->
+            <button
+              type="button"
+              class="attachment-item group relative w-full flex items-center justify-between gap-4 py-1.5 text-left focus:outline-none cursor-pointer"
+              data-id="iso-flange"
+              aria-label="Príruba ISO 9409-1-50-4-M6"
+            >
+              <div class="flex flex-col min-w-0 pr-2">
+                <span class="font-mono text-[10px] tracking-[0.1em] uppercase text-cad-slate group-hover:text-cad-ink transition-colors">
+                  01 // ISO 9409-1
+                </span>
+                <span class="mt-0.5 text-[13px] sm:text-[14px] font-semibold text-cad-ink leading-snug">
+                  Príruba ISO 9409-1-50-4-M6
+                </span>
+              </div>
+
+              <div class="shrink-0 relative flex items-center" data-flange-anchor>
+                <svg viewBox="0 0 210 92" class="w-[160px] sm:w-[190px] h-auto overflow-visible" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="alGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#e5e7eb" />
+                      <stop offset="30%" stop-color="#f3f4f6" />
+                      <stop offset="55%" stop-color="#d1d5db" />
+                      <stop offset="100%" stop-color="#6b7280" />
+                    </linearGradient>
+                    <linearGradient id="steelGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#cbd5e1" />
+                      <stop offset="45%" stop-color="#94a3b8" />
+                      <stop offset="100%" stop-color="#475569" />
+                    </linearGradient>
+                  </defs>
+                  <line x1="18" y1="46" x2="208" y2="46" stroke="#64748b" stroke-width="0.75" stroke-dasharray="8 3 2 3" />
+                  <polygon points="108,14 148,14 152,18 152,74 148,78 108,78 104,74 104,18" fill="url(#alGrad1)" stroke="#111827" stroke-width="1.15" stroke-linejoin="round" />
+                  <line x1="108" y1="14" x2="108" y2="78" stroke="#111827" stroke-width="0.7" opacity="0.55" />
+                  <line x1="148" y1="14" x2="148" y2="78" stroke="#111827" stroke-width="0.7" opacity="0.55" />
+                  <polygon points="152,25 170,25 173,28 173,64 170,67 152,67" fill="url(#alGrad1)" stroke="#111827" stroke-width="1.15" stroke-linejoin="round" />
+                  <rect x="173" y="42" width="6" height="8" rx="1" fill="url(#steelGrad1)" stroke="#111827" stroke-width="1" />
+                  <rect x="92" y="20" width="12" height="10" rx="1" fill="url(#steelGrad1)" stroke="#111827" stroke-width="1.05" />
+                  <rect x="104" y="22.5" width="76" height="5" fill="url(#steelGrad1)" stroke="#111827" stroke-width="0.95" />
+                  <rect x="92" y="62" width="12" height="10" rx="1" fill="url(#steelGrad1)" stroke="#111827" stroke-width="1.05" />
+                  <rect x="104" y="64.5" width="76" height="5" fill="url(#steelGrad1)" stroke="#111827" stroke-width="0.95" />
+                  <line x1="104" y1="36" x2="173" y2="36" stroke="#475569" stroke-width="0.7" stroke-dasharray="3 2.5" />
+                  <line x1="104" y1="56" x2="173" y2="56" stroke="#475569" stroke-width="0.7" stroke-dasharray="3 2.5" />
+                </svg>
+              </div>
+            </button>
+
+            <!-- 02: MIG/MAG držiak (typ MB 25 / 36) -->
+            <button
+              type="button"
+              class="attachment-item group relative w-full flex items-center justify-between gap-4 py-1.5 text-left focus:outline-none cursor-pointer"
+              data-id="mig-holder"
+              aria-label="MIG/MAG držiak (typ MB 25 / 36)"
+            >
+              <div class="flex flex-col min-w-0 pr-2">
+                <span class="font-mono text-[10px] tracking-[0.1em] uppercase text-cad-slate group-hover:text-cad-ink transition-colors">
+                  02 // PA12-CF
+                </span>
+                <span class="mt-0.5 text-[13px] sm:text-[14px] font-semibold text-cad-ink leading-snug">
+                  MIG/MAG držiak (typ MB 25 / 36)
+                </span>
+              </div>
+
+              <div class="shrink-0 relative flex items-center" data-flange-anchor>
+                <svg viewBox="0 0 210 96" class="w-[160px] sm:w-[190px] h-auto overflow-visible" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="pa12Grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#52525b" />
+                      <stop offset="40%" stop-color="#3f3f46" />
+                      <stop offset="100%" stop-color="#18181b" />
+                    </linearGradient>
+                    <linearGradient id="copperGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#f59e0b" />
+                      <stop offset="50%" stop-color="#d97706" />
+                      <stop offset="100%" stop-color="#92400e" />
+                    </linearGradient>
+                    <linearGradient id="chromeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#f8fafc" />
+                      <stop offset="50%" stop-color="#cbd5e1" />
+                      <stop offset="100%" stop-color="#64748b" />
+                    </linearGradient>
+                  </defs>
+                  <line x1="12" y1="42" x2="208" y2="42" stroke="#64748b" stroke-width="0.75" stroke-dasharray="8 3 2 3" />
+                  <polygon points="162,14 176,14 180,18 180,66 176,70 162,70" fill="url(#pa12Grad)" stroke="#111827" stroke-width="1.15" />
+                  <polygon points="162,24 114,28 114,56 162,60" fill="url(#pa12Grad)" stroke="#111827" stroke-width="1.15" stroke-linejoin="round" />
+                  <polygon points="158,31 120,34 120,50 158,53" fill="#27272a" stroke="#111827" stroke-width="0.9" />
+                  <rect x="92" y="24" width="24" height="36" rx="3" fill="url(#pa12Grad)" stroke="#111827" stroke-width="1.15" />
+                  <line x1="92" y1="42" x2="116" y2="42" stroke="#111827" stroke-width="1" />
+                  <circle cx="104" cy="31" r="2.6" fill="#cbd5e1" stroke="#111827" stroke-width="0.9" />
+                  <circle cx="104" cy="53" r="2.6" fill="#cbd5e1" stroke="#111827" stroke-width="0.9" />
+                  <path d="M 116,35 L 136,33 L 136,49 L 116,47 Z" fill="#18181b" stroke="#111827" stroke-width="1" />
+                  <path d="M 92,37 C 70,37 58,43 46,56 L 54,63 C 64,52 73,47 92,47 Z" fill="url(#chromeGrad)" stroke="#111827" stroke-width="1.1" stroke-linejoin="round" />
+                  <polygon points="46,54 56,64 38,80 30,72" fill="url(#copperGrad)" stroke="#111827" stroke-width="1.1" stroke-linejoin="round" />
+                  <line x1="34" y1="76" x2="21" y2="88" stroke="#b45309" stroke-width="1.4" stroke-linecap="round" />
+                  <circle cx="21" cy="88" r="1.4" fill="#f59e0b" />
+                </svg>
+              </div>
+            </button>
+
+            <!-- 03: TIG adaptér (typ WP-17 / 26) -->
+            <button
+              type="button"
+              class="attachment-item group relative w-full flex items-center justify-between gap-4 py-1.5 text-left focus:outline-none cursor-pointer"
+              data-id="tig-adapter"
+              aria-label="TIG adaptér (typ WP-17 / 26)"
+            >
+              <div class="flex flex-col min-w-0 pr-2">
+                <span class="font-mono text-[10px] tracking-[0.1em] uppercase text-cad-slate group-hover:text-cad-ink transition-colors">
+                  03 // PA12-CF + OCEĽ
+                </span>
+                <span class="mt-0.5 text-[13px] sm:text-[14px] font-semibold text-cad-ink leading-snug">
+                  TIG adaptér (typ WP-17 / 26)
+                </span>
+              </div>
+
+              <div class="shrink-0 relative flex items-center" data-flange-anchor>
+                <svg viewBox="0 0 210 96" class="w-[160px] sm:w-[190px] h-auto overflow-visible" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="ceramicGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#f472b6" />
+                      <stop offset="50%" stop-color="#db2777" />
+                      <stop offset="100%" stop-color="#9d174d" />
+                    </linearGradient>
+                    <linearGradient id="brassGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#fde047" />
+                      <stop offset="50%" stop-color="#ca8a04" />
+                      <stop offset="100%" stop-color="#854d0e" />
+                    </linearGradient>
+                  </defs>
+                  <line x1="12" y1="46" x2="208" y2="46" stroke="#64748b" stroke-width="0.75" stroke-dasharray="8 3 2 3" />
+                  <polygon points="164,18 178,18 182,22 182,70 178,74 164,74" fill="url(#pa12Grad)" stroke="#111827" stroke-width="1.15" />
+                  <rect x="108" y="37" width="56" height="18" rx="2" fill="url(#alGrad1)" stroke="#111827" stroke-width="1.1" />
+                  <rect x="88" y="31" width="22" height="30" rx="2.5" fill="url(#pa12Grad)" stroke="#111827" stroke-width="1.15" />
+                  <circle cx="99" cy="38" r="2.2" fill="#e2e8f0" stroke="#111827" stroke-width="0.85" />
+                  <circle cx="99" cy="54" r="2.2" fill="#e2e8f0" stroke="#111827" stroke-width="0.85" />
+                  <g transform="translate(68, 48) rotate(-32)">
+                    <rect x="-6" y="-44" width="12" height="34" rx="4" fill="#18181b" stroke="#111827" stroke-width="1.1" />
+                    <rect x="-8" y="-10" width="16" height="18" rx="1.5" fill="url(#pa12Grad)" stroke="#111827" stroke-width="1.1" />
+                    <rect x="-6.5" y="8" width="13" height="6" fill="url(#brassGrad)" stroke="#111827" stroke-width="0.95" />
+                    <polygon points="-7.5,14 7.5,14 5.2,35 -5.2,35" fill="url(#ceramicGrad)" stroke="#111827" stroke-width="1.1" stroke-linejoin="round" />
+                    <polygon points="-1.6,35 1.6,35 0,48" fill="#94a3b8" stroke="#111827" stroke-width="0.85" />
+                  </g>
+                  <rect x="74" y="40" width="16" height="12" fill="#27272a" stroke="#111827" stroke-width="1" />
+                </svg>
+              </div>
+            </button>
+
+            <!-- 04: Plazmová objímka (strojný horák) -->
+            <button
+              type="button"
+              class="attachment-item group relative w-full flex items-center justify-between gap-4 py-1.5 text-left focus:outline-none cursor-pointer"
+              data-id="plasma-collar"
+              aria-label="Plazmová objímka (strojný horák)"
+            >
+              <div class="flex flex-col min-w-0 pr-2">
+                <span class="font-mono text-[10px] tracking-[0.1em] uppercase text-cad-slate group-hover:text-cad-ink transition-colors">
+                  04 // PA12-CF
+                </span>
+                <span class="mt-0.5 text-[13px] sm:text-[14px] font-semibold text-cad-ink leading-snug">
+                  Plazmová objímka (strojný horák)
+                </span>
+              </div>
+
+              <div class="shrink-0 relative flex items-center" data-flange-anchor>
+                <svg viewBox="0 0 210 92" class="w-[160px] sm:w-[190px] h-auto overflow-visible" aria-hidden="true">
+                  <line x1="6" y1="46" x2="208" y2="46" stroke="#64748b" stroke-width="0.75" stroke-dasharray="8 3 2 3" />
+                  <polygon points="164,16 178,16 182,20 182,72 178,76 164,76" fill="url(#pa12Grad)" stroke="#111827" stroke-width="1.15" />
+                  <rect x="108" y="22" width="56" height="48" rx="3" fill="url(#pa12Grad)" stroke="#111827" stroke-width="1.15" />
+                  <line x1="122" y1="22" x2="122" y2="70" stroke="#111827" stroke-width="1" />
+                  <line x1="150" y1="22" x2="150" y2="70" stroke="#111827" stroke-width="1" />
+                  <rect x="131" y="16" width="10" height="6" rx="1" fill="url(#steelGrad1)" stroke="#111827" stroke-width="0.95" />
+                  <rect x="131" y="70" width="10" height="6" rx="1" fill="url(#steelGrad1)" stroke="#111827" stroke-width="0.95" />
+                  <rect x="52" y="31" width="56" height="30" rx="2" fill="#1f2937" stroke="#111827" stroke-width="1.15" />
+                  <line x1="62" y1="31" x2="62" y2="61" stroke="#4b5563" stroke-width="1" />
+                  <line x1="70" y1="31" x2="70" y2="61" stroke="#4b5563" stroke-width="1" />
+                  <line x1="78" y1="31" x2="78" y2="61" stroke="#4b5563" stroke-width="1" />
+                  <line x1="86" y1="31" x2="86" y2="61" stroke="#4b5563" stroke-width="1" />
+                  <polygon points="52,32 36,35 36,57 52,60" fill="url(#alGrad1)" stroke="#111827" stroke-width="1.1" stroke-linejoin="round" />
+                  <polygon points="36,36 22,40 22,52 36,56" fill="url(#copperGrad)" stroke="#111827" stroke-width="1.1" stroke-linejoin="round" />
+                  <polygon points="22,42 13,44.5 13,47.5 22,50" fill="url(#chromeGrad)" stroke="#111827" stroke-width="1" />
+                </svg>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE (~57%, flush right): Robot head + Description below -->
+        <div class="w-full lg:w-[57%] flex flex-col items-end justify-center relative z-10">
+          <div id="robot-arm-wrapper" class="relative w-full overflow-hidden robot-arm-feather">
+            <div class="relative w-full aspect-[16/10] sm:aspect-[16/9.5] overflow-hidden">
+              <img
+                id="robot-arm-img"
+                src="assets/img/effector-flange.png"
+                alt="Hlavica open-source zváracieho robota s ISO prírubou"
+                draggable="false"
+                class="absolute right-0 w-full h-[112%] -top-[9%] object-cover object-right select-none pointer-events-none"
+                style="filter: brightness(1.03) contrast(1.03);"
+              />
+
+              <!-- CAD Alignment Reticle on robot flange -->
+              <div
+                id="robot-flange-target"
+                class="absolute pointer-events-none z-20"
+                style="left: 21%; top: 63%;"
+                aria-hidden="true"
+              >
+                <span class="flange-pulse-ring absolute top-0 left-0 w-9 h-9 rounded-full border border-cad-lime/70"></span>
+                <svg viewBox="0 0 36 36" class="w-9 h-9 -translate-x-1/2 -translate-y-1/2 transition-transform duration-300" id="flange-reticle-svg">
+                  <circle cx="18" cy="18" r="9" fill="none" stroke="#111315" stroke-width="1" stroke-dasharray="3 2" opacity="0.65" />
+                  <line x1="18" y1="3" x2="18" y2="12" stroke="#111315" stroke-width="1" />
+                  <line x1="18" y1="24" x2="18" y2="33" stroke="#111315" stroke-width="1" />
+                  <line x1="3" y1="18" x2="12" y2="18" stroke="#111315" stroke-width="1" />
+                  <line x1="24" y1="18" x2="33" y2="18" stroke="#111315" stroke-width="1" />
+                  <circle cx="18" cy="18" r="2.2" fill="#84A92C" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Description Panel directly beneath the robot head (Item 1 active by default) -->
+          <div class="w-full px-6 sm:px-10 lg:pl-16 lg:pr-14 mt-4 lg:mt-2 min-h-[145px]">
+            <div class="relative pt-5 border-t border-slate-900/15 max-w-[540px]">
+              <span
+                id="desc-accent-tick"
+                class="absolute -top-[1.5px] left-0 w-10 h-[2.5px] bg-cad-lime transition-colors duration-300"
+              ></span>
+              <div id="desc-content" class="desc-content">
+                <div id="desc-spec" class="font-mono text-[11px] tracking-[0.1em] uppercase text-cad-slate">
+                  01 // ISO 9409-1 // AL 6061
+                </div>
+                <h3 id="desc-title" class="mt-2 text-xl sm:text-2xl font-bold tracking-[-0.025em] text-cad-ink">
+                  Príruba ISO 9409-1-50-4-M6
+                </h3>
+                <p id="desc-body" class="mt-2 text-[15px] sm:text-[16px] leading-[1.6] text-cad-muted">
+                  Priemyselný štandard. Sadne na všetko, čo má štyri M6 skrutky a ambície.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- SECTION 4: SPEC SHEET + ANIMATED GIF (`#parametre`)                     -->
+    <!-- ======================================================================= -->
+    <section
+      id="parametre"
+      aria-label="Technické parametre robota"
+      class="cad-section-divider min-h-screen w-full flex items-center justify-center px-6 sm:px-10 lg:px-14 py-16 lg:py-0 scroll-mt-16"
+    >
+      <div class="w-full max-w-[1440px] mx-auto flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-14">
+        <!-- LEFT COLUMN (~52%): Borderless Animated GIF with subtle CAD corner crosshairs -->
+        <div class="w-full lg:w-[52%] flex flex-col items-center justify-center">
+          <div class="relative w-full max-w-[680px] p-3 sm:p-5 flex items-center justify-center min-h-[240px] sm:min-h-[340px]">
+            <!-- Subtle CAD corner crosshairs -->
+            <span aria-hidden="true" class="absolute top-0 left-0 font-mono text-xs text-cad-slate/60 select-none">+</span>
+            <span aria-hidden="true" class="absolute top-0 right-0 font-mono text-xs text-cad-slate/60 select-none">+</span>
+            <span aria-hidden="true" class="absolute bottom-0 left-0 font-mono text-xs text-cad-slate/60 select-none">+</span>
+            <span aria-hidden="true" class="absolute bottom-0 right-0 font-mono text-xs text-cad-slate/60 select-none">+</span>
+
+            <img
+              id="robot-gif"
+              src="assets/img/robot-cycle.gif"
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+              alt="Animácia open-source zváracieho robota v pracovnom cykle"
+              draggable="false"
+              class="cad-image-feather w-full h-auto max-h-[68vh] object-contain select-none"
+            />
+          </div>
+          <div class="mt-2 font-mono text-[11px] tracking-[0.1em] uppercase text-cad-slate">
+            FIG. 01 // PRACOVNÝ CYKLUS
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN (~48%): Clean 2-Column Technical Table with crisp grid -->
+        <div class="w-full lg:w-[48%] flex items-center justify-center">
+          <div class="w-full max-w-[560px]">
+            <table class="spec-table w-full text-left">
+              <thead>
+                <tr class="bg-cad-surface">
+                  <th colspan="2" class="px-5 py-4 font-normal">
+                    <div class="font-mono text-[11px] sm:text-xs font-medium tracking-[0.1em] uppercase text-cad-slate">
+                      SPEC_SHEET // REV 1.0 // MIERKA 1:1
+                    </div>
+                    <div class="mt-1 font-mono text-lg sm:text-xl font-semibold tracking-[-0.01em] text-cad-ink">
+                      SPEC_SHEET // REV 1.0
+                    </div>
+                  </th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr class="spec-row">
+                  <td class="px-5 py-3.5 text-sm sm:text-[15px] font-medium text-cad-ink w-[58%]">Počet osí</td>
+                  <td class="px-5 py-3.5 text-right font-mono text-sm sm:text-[15px] font-semibold text-cad-ink tabular-nums">6</td>
+                </tr>
+                <tr class="spec-row">
+                  <td class="px-5 py-3.5 text-sm sm:text-[15px] font-medium text-cad-ink">Dosah ramena</td>
+                  <td class="px-5 py-3.5 text-right font-mono text-sm sm:text-[15px] font-semibold text-cad-ink tabular-nums">850 mm</td>
+                </tr>
+                <tr class="spec-row">
+                  <td class="px-5 py-3.5 text-sm sm:text-[15px] font-medium text-cad-ink">Zaťaženie hlavice</td>
+                  <td class="px-5 py-3.5 text-right font-mono text-sm sm:text-[15px] font-semibold text-cad-ink tabular-nums">5 kg</td>
+                </tr>
+                <tr class="spec-row">
+                  <td class="px-5 py-3.5 text-sm sm:text-[15px] font-medium text-cad-ink">Opakovateľnosť</td>
+                  <td class="px-5 py-3.5 text-right font-mono text-sm sm:text-[15px] font-semibold text-cad-ink tabular-nums">±0,1 mm</td>
+                </tr>
+                <tr class="spec-row">
+                  <td class="px-5 py-3.5 text-sm sm:text-[15px] font-medium text-cad-ink">Čas 3D tlače</td>
+                  <td class="px-5 py-3.5 text-right font-mono text-sm sm:text-[15px] font-semibold text-cad-ink tabular-nums">~72 h</td>
+                </tr>
+                <tr class="spec-row">
+                  <td class="px-5 py-3.5 text-sm sm:text-[15px] font-medium text-cad-ink">Napájanie</td>
+                  <td class="px-5 py-3.5 text-right font-mono text-sm sm:text-[15px] font-semibold text-cad-ink tabular-nums">230 V</td>
+                </tr>
+                <tr class="spec-row">
+                  <td class="px-5 py-3.5 text-sm sm:text-[15px] font-medium text-cad-ink">Cena materiálu (BOM)</td>
+                  <td class="px-5 py-3.5 text-right font-mono text-sm sm:text-[15px] font-semibold text-cad-ink tabular-nums">~1 200 €</td>
+                </tr>
+              </tbody>
+
+              <tfoot>
+                <tr class="bg-white">
+                  <td colspan="2" class="px-5 py-3.5 font-mono text-[10.5px] sm:text-[11px] font-medium tracking-[0.06em] uppercase text-cad-slate leading-relaxed">
+                    TOLERANCIE PODĽA ISO 2768-m A KVALITY TVOJEJ TLAČIARNE.
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- FOOTER (PÄTIČKA) — Engineering-Minimalist Footer + SolidWorks Status Bar  -->
+  <!-- ========================================================================= -->
+  <footer class="border-t border-slate-900/15 bg-white/85">
+    <div class="w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+        <!-- Brand Column -->
+        <div class="md:col-span-5">
+          <div class="inline-flex items-center gap-2.5">
+            <svg viewBox="0 0 24 24" class="w-5 h-5 text-cad-ink" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="6" />
+              <line x1="12" y1="2" x2="12" y2="7" />
+              <line x1="12" y1="17" x2="12" y2="22" />
+              <line x1="2" y1="12" x2="7" y2="12" />
+              <line x1="17" y1="12" x2="22" y2="12" />
+              <circle cx="12" cy="12" r="1.4" fill="#84A92C" stroke="none" />
+            </svg>
+            <span class="font-sans font-bold tracking-[-0.02em] text-[15px] text-cad-ink">
+              OPENWELD <span class="font-mono font-medium text-cad-slate">// R1</span>
+            </span>
+          </div>
+          <p class="mt-4 text-sm leading-relaxed text-cad-muted max-w-[36ch]">
+            Otvorený hardvér pre každú dielňu. Stiahni, vytlač, zváraj.
+          </p>
+          <div class="mt-4 inline-block px-2.5 py-1 border border-slate-900/15 bg-cad-surface font-mono text-[11px] tracking-[0.06em] text-cad-ink">
+            CERN-OHL-S v2 / MIT
+          </div>
+        </div>
+
+        <!-- Navigation Column -->
+        <div class="md:col-span-3">
+          <div class="font-mono text-[11px] tracking-[0.1em] uppercase text-cad-slate mb-4">
+            // NAVIGÁCIA
+          </div>
+          <ul class="space-y-2.5 text-sm text-cad-muted">
+            <li><a href="#hero" class="hover:text-cad-ink transition-colors">Prehľad</a></li>
+            <li><a href="#konstrukcia" class="hover:text-cad-ink transition-colors">Konštrukcia</a></li>
+            <li><a href="#efektor" class="hover:text-cad-ink transition-colors">Efektor</a></li>
+            <li><a href="#parametre" class="hover:text-cad-ink transition-colors">Parametre</a></li>
+          </ul>
+        </div>
+
+        <!-- Documentation & Files Column -->
+        <div class="md:col-span-4">
+          <div class="font-mono text-[11px] tracking-[0.1em] uppercase text-cad-slate mb-4">
+            // DOKUMENTÁCIA &amp; SÚBORY
+          </div>
+          <ul class="space-y-2.5 text-sm text-cad-muted">
+            <li>
+              <button type="button" data-open-modal class="hover:text-cad-ink transition-colors text-left">
+                STL balík (42 dielov) →
+              </button>
+            </li>
+            <li>
+              <button type="button" data-open-modal class="hover:text-cad-ink transition-colors text-left">
+                STEP zostava (SolidWorks) →
+              </button>
+            </li>
+            <li>
+              <button type="button" data-open-modal class="hover:text-cad-ink transition-colors text-left">
+                Kusovník materiálu (BOM) →
+              </button>
+            </li>
+            <li>
+              <button type="button" data-open-modal class="hover:text-cad-ink transition-colors text-left">
+                Firmware &amp; Kalibrácia →
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SolidWorks-style Bottom Status Bar -->
+    <div class="border-t border-slate-900/10 bg-cad-surface/70">
+      <div class="w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] tracking-[0.06em] text-cad-slate">
+        <span>© 2026 OPENWELD PROJECT</span>
+        <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+          <span>JEDNOTKY: MMGS</span>
+          <span class="text-slate-300">·</span>
+          <span>REV 1.0</span>
+          <span class="text-slate-300">·</span>
+          <span class="text-cad-ink">OPEN-SOURCE HARDWARE</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================= -->
+  <!-- INTERACTIVE CAD DOWNLOAD MODAL (.STL / .STEP / BOM / MANUAL)              -->
+  <!-- ========================================================================= -->
+  <div
+    id="download-modal"
+    class="fixed inset-0 z-[60] hidden items-center justify-center p-4 sm:p-6 bg-cad-ink/45 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="relative w-full max-w-[560px] bg-white border-2 border-cad-ink shadow-2xl">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-6 py-4 bg-cad-surface border-b-2 border-cad-ink">
+        <div>
+          <div class="font-mono text-[10.5px] tracking-[0.1em] uppercase text-cad-slate">
+            OPENWELD // R1 // REV 1.0
+          </div>
+          <h3 id="modal-title" class="mt-0.5 text-lg font-bold tracking-[-0.02em] text-cad-ink">
+            Stiahnuť open-source balík
+          </h3>
+        </div>
+        <button
+          id="close-modal-btn"
+          type="button"
+          aria-label="Zavrieť okno"
+          class="w-8 h-8 border border-cad-ink/20 bg-white hover:bg-cad-ink hover:text-white flex items-center justify-center font-mono text-sm transition-colors"
+        >
+          ×
+        </button>
+      </div>
+
+      <!-- Modal Files List -->
+      <div class="divide-y divide-slate-900/15">
+        <button
+          type="button"
+          data-download-file="openweld_r1_stl_pack_v1.0.zip"
+          class="w-full px-6 py-4 flex items-center justify-between gap-4 hover:bg-cad-surface transition-colors text-left group"
+        >
+          <div>
+            <div class="font-mono text-sm font-semibold text-cad-ink">STL balík (42 dielov)</div>
+            <div class="mt-0.5 font-mono text-[11px] text-cad-slate">openweld_r1_stl_pack_v1.0.zip · PA12-CF / PETG / ASA · 48,4 MB</div>
+          </div>
+          <span class="font-mono text-xs px-2.5 py-1 border border-cad-ink group-hover:bg-cad-ink group-hover:text-white transition-colors shrink-0">
+            .STL ↓
+          </span>
+        </button>
+
+        <button
+          type="button"
+          data-download-file="openweld_r1_assembly_solidworks.step"
+          class="w-full px-6 py-4 flex items-center justify-between gap-4 hover:bg-cad-surface transition-colors text-left group"
+        >
+          <div>
+            <div class="font-mono text-sm font-semibold text-cad-ink">STEP zostava (SolidWorks)</div>
+            <div class="mt-0.5 font-mono text-[11px] text-cad-slate">openweld_r1_assembly_solidworks.step · AP214 · 112,0 MB</div>
+          </div>
+          <span class="font-mono text-xs px-2.5 py-1 border border-cad-ink group-hover:bg-cad-ink group-hover:text-white transition-colors shrink-0">
+            .STEP ↓
+          </span>
+        </button>
+
+        <button
+          type="button"
+          data-download-file="openweld_r1_bom_v1.0.csv"
+          class="w-full px-6 py-4 flex items-center justify-between gap-4 hover:bg-cad-surface transition-colors text-left group"
+        >
+          <div>
+            <div class="font-mono text-sm font-semibold text-cad-ink">Kusovník materiálu (BOM)</div>
+            <div class="mt-0.5 font-mono text-[11px] text-cad-slate">openweld_r1_bom_v1.0.csv · Skrutky, ložiská, motory · 24 KB</div>
+          </div>
+          <span class="font-mono text-xs px-2.5 py-1 border border-cad-ink group-hover:bg-cad-ink group-hover:text-white transition-colors shrink-0">
+            .CSV ↓
+          </span>
+        </button>
+
+        <button
+          type="button"
+          data-download-file="openweld_r1_montazny_manual.pdf"
+          class="w-full px-6 py-4 flex items-center justify-between gap-4 hover:bg-cad-surface transition-colors text-left group"
+        >
+          <div>
+            <div class="font-mono text-sm font-semibold text-cad-ink">Montážny manuál &amp; Firmware</div>
+            <div class="mt-0.5 font-mono text-[11px] text-cad-slate">openweld_r1_montazny_manual.pdf · Kalibrácia 6 osí · 14,2 MB</div>
+          </div>
+          <span class="font-mono text-xs px-2.5 py-1 border border-cad-ink group-hover:bg-cad-ink group-hover:text-white transition-colors shrink-0">
+            .PDF ↓
+          </span>
+        </button>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-3 bg-cad-surface border-t border-slate-900/15 flex items-center justify-between font-mono text-[11px] text-cad-slate">
+        <span>LICENCIA: CERN-OHL-S v2 / MIT</span>
+        <span class="text-cad-lime font-semibold">● READY</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-blocking CAD Toast Notification -->
+  <div
+    id="cad-toast"
+    class="fixed bottom-5 right-5 z-[70] pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-cad-ink text-white border border-cad-ink px-4 py-3 shadow-lg font-mono text-xs flex items-center gap-2.5"
+    role="status"
+    aria-live="polite"
+  >
+    <span class="w-2 h-2 rounded-full bg-cad-lime shrink-0"></span>
+    <span id="cad-toast-text">Sťahovanie spustené...</span>
+  </div>
+
+  <script>
+    (function () {
+      // =========================================================================
+      // 0. HEADER NAVIGATION, MOBILE MENU, SCROLL SPY & DOWNLOAD MODAL
+      // =========================================================================
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('mobile-icon-open');
+      const iconClose = document.getElementById('mobile-icon-close');
+
+      function setMobileMenu(open) {
+        mobileMenu.classList.toggle('hidden', !open);
+        iconOpen.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        setMobileMenu(!isOpen);
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => setMobileMenu(false));
+      });
+
+      // Scroll Spy for Header Links
+      const navLinks = Array.from(document.querySelectorAll('[data-nav-link]'));
+      const sections = ['hero', 'konstrukcia', 'efektor', 'parametre']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const activeId = entry.target.id;
+                navLinks.forEach((link) => {
+                  link.classList.toggle('is-active', link.dataset.navLink === activeId);
+                });
+              }
+            });
+          },
+          { rootMargin: '-35% 0px -50% 0px', threshold: 0.01 }
+        );
+        sections.forEach((sec) => observer.observe(sec));
+      }
+
+      // Download Modal + Toast
+      const modal = document.getElementById('download-modal');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const toast = document.getElementById('cad-toast');
+      const toastText = document.getElementById('cad-toast-text');
+      let toastTimer = null;
+
+      function openModal() {
+        setMobileMenu(false);
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      function showToast(message) {
+        clearTimeout(toastTimer);
+        toastText.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+        }, 2800);
+      }
+
+      document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+        btn.addEventListener('click', openModal);
+      });
+      closeModalBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+      });
+
+      document.querySelectorAll('[data-download-file]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filename = btn.dataset.downloadFile;
+          showToast(`Sťahujem: ${filename}`);
+        });
+      });
+
+      // =========================================================================
+      // 1. SECTION 1 (HERO): CAD MAGNIFIER & 5 MAGNETIC STL HOTSPOTS
+      // =========================================================================
+      const ZOOM_FACTOR = 2.5;
+      const LENS_DIAMETER = 204;
+      const LENS_RADIUS = LENS_DIAMETER / 2;
+      const SNAP_RADIUS_RATIO = 0.11;
+
+      const STL_HOTSPOTS = [
+        { id: 'baza', zone: 'ZÁKLADŇA', x: 60.5, y: 54.5, filename: 'kryt_bazy_elektronika.stl', material: 'PETG', meta: '3h 15m' },
+        { id: 'cykloida', zone: 'RAMENO', x: 55.5, y: 41.5, filename: 'klb_02_cykloida.stl', material: 'PA12-CF', meta: '40 % gyroid' },
+        { id: 'kabel', zone: 'RAMENO', x: 50.0, y: 15.0, filename: 'kabelovy_nosic_v3.stl', material: 'PETG', meta: '0,20 € / článok' },
+        { id: 'motor', zone: 'RAMENO', x: 59.5, y: 20.5, filename: 'drziak_motora_J3.stl', material: 'ASA', meta: '1,80 €' },
+        { id: 'efektor', zone: 'EFEKTOR', x: 41.2, y: 20.5, filename: 'efektor_iso9409_mount.stl', material: 'PA12-CF', meta: '45 min' },
+      ];
+
+      const stage = document.getElementById('cad-stage');
+      const cropFrame = document.getElementById('img-crop-frame');
+      const baseImg = document.getElementById('base-robot-img');
+      const zoomImg = document.getElementById('zoom-robot-img');
+      const lens = document.getElementById('cad-lens');
+      const lensGrid = document.getElementById('lens-grid');
+      const lensCrosshair = document.getElementById('lens-crosshair');
+      const lensZoneBadge = document.getElementById('lens-zone-badge');
+      const lensCoords = document.getElementById('lens-coords');
+      const markersContainer = document.getElementById('hotspot-markers');
+
+      const leaderLine = document.getElementById('leader-line');
+      const leaderAnchorOuter = document.getElementById('leader-anchor-outer');
+      const leaderAnchorCore = document.getElementById('leader-anchor-core');
+      const leaderAnchorPulse = document.getElementById('leader-anchor-pulse');
+      const stlCallout = document.getElementById('stl-callout');
+      const stlFilename = document.getElementById('stl-filename');
+      const stlMaterial = document.getElementById('stl-material');
+      const stlMeta = document.getElementById('stl-meta');
+
+      let isLensActive = false;
+      let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
+      let activeHotspotId = null;
+      let rafId = null;
+
+      function renderHotspotMarkers() {
+        markersContainer.innerHTML = '';
+        STL_HOTSPOTS.forEach((spot) => {
+          const wrapper = document.createElement('div');
+          wrapper.className = 'absolute -translate-x-1/2 -translate-y-1/2';
+          wrapper.style.left = `${spot.x}%`;
+          wrapper.style.top = `${spot.y}%`;
+
+          const pulse = document.createElement('span');
+          pulse.className = 'cad-pulse-ring absolute top-1/2 left-1/2 w-3.5 h-3.5 rounded-full border border-slate-900/40';
+          const dot = document.createElement('span');
+          dot.className = 'block w-2 h-2 rounded-full bg-white border-[1.5px] border-slate-900/75 shadow-sm';
+
+          wrapper.appendChild(pulse);
+          wrapper.appendChild(dot);
+          markersContainer.appendChild(wrapper);
+        });
+      }
+
+      function getSpatialZone(normX, normY) {
+        if (normY < 0.28 && normX < 0.47) return 'EFEKTOR';
+        if (normY < 0.49 && normX > 0.38 && normX < 0.70) return 'RAMENO';
+        if (normY < 0.62 && normX > 0.50 && normX < 0.72) return 'ZÁKLADŇA';
+        return 'KONŠTRUKCIA';
+      }
+
+      function findClosestHotspot(x, y, frameW, frameH) {
+        const snapRadiusPx = Math.max(54, frameW * SNAP_RADIUS_RATIO);
+        let closest = null;
+        let minDist = Infinity;
+        for (const spot of STL_HOTSPOTS) {
+          const sx = (spot.x / 100) * frameW;
+          const sy = (spot.y / 100) * frameH;
+          const dist = Math.hypot(x - sx, y - sy);
+          if (dist <= snapRadiusPx && dist < minDist) {
+            minDist = dist;
+            closest = { ...spot, pxX: sx, pxY: sy };
+          }
+        }
+        return closest;
+      }
+
+      function updateLeaderCallout(spot, frameRect) {
+        if (!spot) {
+          if (activeHotspotId !== null) {
+            activeHotspotId = null;
+            leaderLine.setAttribute('opacity', '0');
+            leaderAnchorOuter.setAttribute('opacity', '0');
+            leaderAnchorCore.setAttribute('opacity', '0');
+            leaderAnchorPulse.setAttribute('opacity', '0');
+            stlCallout.style.opacity = '0';
+            lensCrosshair.setAttribute('stroke', 'rgba(17, 19, 21, 0.65)');
+            lensZoneBadge.classList.remove('bg-cad-lime');
+            lensZoneBadge.classList.add('bg-cad-ink/85');
+          }
+          return;
+        }
+
+        if (activeHotspotId !== spot.id) {
+          activeHotspotId = spot.id;
+          stlFilename.textContent = spot.filename;
+          stlMaterial.textContent = spot.material;
+          stlMeta.textContent = spot.meta;
+          lensCrosshair.setAttribute('stroke', '#84A92C');
+          lensZoneBadge.classList.remove('bg-cad-ink/85');
+          lensZoneBadge.classList.add('bg-cad-lime');
+        }
+
+        const ax = spot.pxX;
+        const ay = spot.pxY;
+        const viewportW = window.innerWidth;
+        const calloutWidth = stlCallout.offsetWidth || 260;
+        const calloutHeight = stlCallout.offsetHeight || 28;
+
+        const spaceRight = viewportW - (frameRect.left + ax);
+        const spaceLeft = frameRect.left + ax;
+        let dirX = spaceRight > calloutWidth + 130 ? 1 : -1;
+        if (dirX === -1 && spaceLeft < calloutWidth + 100) {
+          dirX = spaceRight >= spaceLeft ? 1 : -1;
+        }
+        const dirY = ay > frameRect.height * 0.32 ? -1 : 1;
+
+        const elbowDist = LENS_RADIUS + 26;
+        const ex = ax + dirX * elbowDist * 0.72;
+        const ey = ay + dirY * elbowDist * 0.72;
+        const underlineLen = Math.max(120, Math.min(calloutWidth, 270));
+        const endX = ex + dirX * underlineLen;
+
+        leaderAnchorOuter.setAttribute('cx', ax);
+        leaderAnchorOuter.setAttribute('cy', ay);
+        leaderAnchorOuter.setAttribute('opacity', '1');
+        leaderAnchorCore.setAttribute('cx', ax);
+        leaderAnchorCore.setAttribute('cy', ay);
+        leaderAnchorCore.setAttribute('opacity', '1');
+        leaderAnchorPulse.setAttribute('cx', ax);
+        leaderAnchorPulse.setAttribute('cy', ay);
+        leaderAnchorPulse.setAttribute('opacity', '0.55');
+
+        leaderLine.setAttribute('d', `M ${ax.toFixed(1)} ${ay.toFixed(1)} L ${ex.toFixed(1)} ${ey.toFixed(1)} L ${endX.toFixed(1)} ${ey.toFixed(1)}`);
+        leaderLine.setAttribute('opacity', '1');
+
+        const labelX = dirX === 1 ? ex + 4 : ex - calloutWidth - 4;
+        const labelY = ey - calloutHeight - 5;
+        const minLabelX = -frameRect.left + 12;
+        const maxLabelX = viewportW - frameRect.left - calloutWidth - 12;
+        const clampedLabelX = Math.max(minLabelX, Math.min(maxLabelX, labelX));
+
+        stlCallout.style.transform = `translate3d(${clampedLabelX.toFixed(1)}px, ${labelY.toFixed(1)}px, 0)`;
+        stlCallout.style.opacity = '1';
+      }
+
+      function renderLensLoop() {
+        if (!isLensActive) {
+          rafId = null;
+          return;
+        }
+        currentX += (targetX - currentX) * 0.24;
+        currentY += (targetY - currentY) * 0.24;
+
+        const stageRect = stage.getBoundingClientRect();
+        const frameRect = cropFrame.getBoundingClientRect();
+        const imgRect = baseImg.getBoundingClientRect();
+
+        if (imgRect.width > 0 && imgRect.height > 0) {
+          lens.style.transform = `translate3d(${(currentX - LENS_RADIUS).toFixed(2)}px, ${(currentY - LENS_RADIUS).toFixed(2)}px, 0)`;
+          const imgRelX = stageRect.left + currentX - imgRect.left;
+          const imgRelY = stageRect.top + currentY - imgRect.top;
+
+          zoomImg.style.width = `${imgRect.width * ZOOM_FACTOR}px`;
+          zoomImg.style.height = `${imgRect.height * ZOOM_FACTOR}px`;
+          zoomImg.style.transform = `translate3d(${(LENS_RADIUS - imgRelX * ZOOM_FACTOR).toFixed(2)}px, ${(LENS_RADIUS - imgRelY * ZOOM_FACTOR).toFixed(2)}px, 0)`;
+          lensGrid.style.backgroundPosition = `${(-imgRelX * ZOOM_FACTOR).toFixed(1)}px ${(-imgRelY * ZOOM_FACTOR).toFixed(1)}px`;
+
+          const normX = Math.max(0, Math.min(1, currentX / frameRect.width));
+          const normY = Math.max(0, Math.min(1, currentY / frameRect.height));
+          const snappedSpot = findClosestHotspot(currentX, currentY, frameRect.width, frameRect.height);
+
+          lensZoneBadge.textContent = snappedSpot ? `LOCK: ${snappedSpot.zone}` : `ZÓNA: ${getSpatialZone(normX, normY)}`;
+          lensCoords.textContent = `X: ${normX.toFixed(2)} Y: ${normY.toFixed(2)} · ${ZOOM_FACTOR.toFixed(1)}×`;
+          updateLeaderCallout(snappedSpot, frameRect);
+        }
+        rafId = requestAnimationFrame(renderLensLoop);
+      }
+
+      function activateLensAt(clientX, clientY, immediate = false) {
+        const stageRect = stage.getBoundingClientRect();
+        targetX = Math.max(0, Math.min(stageRect.width, clientX - stageRect.left));
+        targetY = Math.max(0, Math.min(stageRect.height, clientY - stageRect.top));
+        if (!isLensActive || immediate) {
+          currentX = targetX;
+          currentY = targetY;
+        }
+        if (!isLensActive) {
+          isLensActive = true;
+          lens.style.opacity = '1';
+          stage.style.cursor = 'none';
+          if (!rafId) rafId = requestAnimationFrame(renderLensLoop);
+        }
+      }
+
+      function deactivateLens() {
+        isLensActive = false;
+        lens.style.opacity = '0';
+        stage.style.cursor = 'crosshair';
+        updateLeaderCallout(null);
+      }
+
+      stage.addEventListener('mouseenter', (e) => activateLensAt(e.clientX, e.clientY, true));
+      stage.addEventListener('mousemove', (e) => activateLensAt(e.clientX, e.clientY, false));
+      stage.addEventListener('mouseleave', deactivateLens);
+      stage.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 0) { e.preventDefault(); activateLensAt(e.touches[0].clientX, e.touches[0].clientY, true); }
+      }, { passive: false });
+      stage.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) { e.preventDefault(); activateLensAt(e.touches[0].clientX, e.touches[0].clientY, false); }
+      }, { passive: false });
+      stage.addEventListener('touchend', deactivateLens);
+      stage.addEventListener('touchcancel', deactivateLens);
+      renderHotspotMarkers();
+
+      // =========================================================================
+      // 2. SECTION 2 (CAROUSEL): CONTROLS & AUTOSCROLL ON ITEM 4 CLICK
+      // =========================================================================
+      const slides = Array.from(document.querySelectorAll('.carousel-slide'));
+      const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+      const prevBtn = document.getElementById('btn-prev');
+      const nextBtn = document.getElementById('btn-next');
+      const counterEl = document.getElementById('slide-current');
+      const efektorSection = document.getElementById('efektor');
+
+      let activeSlideIndex = 0;
+      const totalSlides = slides.length;
+
+      function goToSlide(index) {
+        const nextIndex = ((index % totalSlides) + totalSlides) % totalSlides;
+        if (nextIndex === activeSlideIndex) return;
+
+        slides[activeSlideIndex].classList.remove('is-active');
+        slides[activeSlideIndex].setAttribute('aria-hidden', 'true');
+        slides[nextIndex].classList.add('is-active');
+        slides[nextIndex].removeAttribute('aria-hidden');
+
+        tabs[activeSlideIndex].setAttribute('aria-selected', 'false');
+        tabs[nextIndex].setAttribute('aria-selected', 'true');
+
+        activeSlideIndex = nextIndex;
+        counterEl.textContent = String(activeSlideIndex + 1).padStart(2, '0');
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const idx = Number(tab.dataset.index);
+          goToSlide(idx);
+          // Clicking item 4 smoothly autoscrolls down to Section 3 (#efektor)
+          if (idx === 3 && efektorSection) {
+            efektorSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      prevBtn.addEventListener('click', () => goToSlide(activeSlideIndex - 1));
+      nextBtn.addEventListener('click', () => goToSlide(activeSlideIndex + 1));
+
+      // =========================================================================
+      // 3. SECTION 3 (EFEKTOR): ATTACHMENTS & CAD ALIGNMENT LINE
+      // =========================================================================
+      const ATTACHMENTS = {
+        'iso-flange': {
+          spec: '01 // ISO 9409-1 // AL 6061',
+          title: 'Príruba ISO 9409-1-50-4-M6',
+          body: 'Priemyselný štandard. Sadne na všetko, čo má štyri M6 skrutky a ambície.',
+        },
+        'mig-holder': {
+          spec: '02 // PA12-CF // EURO-MB',
+          title: 'MIG/MAG držiak (typ MB 25 / 36)',
+          body: 'Pre klasické Euro-horáky. Vytlačený z PA12-CF, takže prežije iskry aj tvoje prvé nastavenie posuvu.',
+        },
+        'tig-adapter': {
+          spec: '03 // PA12-CF // WP-17/26',
+          title: 'TIG adaptér (typ WP-17 / 26)',
+          body: 'Keď potrebuješ zvar ako z Instagramu. Presné vedenie bez vôle.',
+        },
+        'plasma-collar': {
+          spec: '04 // PA12-CF // PLASMA',
+          title: 'Plazmová objímka (strojný horák)',
+          body: 'Keď ťa prestane baviť spájať a chceš rezať. Rýchle upnutie, čistý rez.',
+        },
+      };
+
+      const assemblyStage = document.getElementById('assembly-stage');
+      const attachmentsList = document.getElementById('attachments-list');
+      const attachmentItems = Array.from(document.querySelectorAll('.attachment-item'));
+      const flangeTarget = document.getElementById('robot-flange-target');
+      const flangeReticleSvg = document.getElementById('flange-reticle-svg');
+      const alignmentPath = document.getElementById('alignment-path');
+      const dotStart = document.getElementById('alignment-dot-start');
+      const dotEnd = document.getElementById('alignment-dot-end');
+      const descContent = document.getElementById('desc-content');
+      const descSpec = document.getElementById('desc-spec');
+      const descTitle = document.getElementById('desc-title');
+      const descBody = document.getElementById('desc-body');
+
+      let activeAttachmentId = 'iso-flange';
+      let hoveredAttachmentEl = null;
+      let switchTimer = null;
+
+      function updateAlignmentLine(itemEl) {
+        if (!itemEl || window.innerWidth < 1024) {
+          alignmentPath.setAttribute('opacity', '0');
+          dotStart.setAttribute('opacity', '0');
+          dotEnd.setAttribute('opacity', '0');
+          return;
+        }
+        const stageRect = assemblyStage.getBoundingClientRect();
+        const anchorEl = itemEl.querySelector('[data-flange-anchor]') || itemEl;
+        const anchorRect = anchorEl.getBoundingClientRect();
+        const targetRect = flangeTarget.getBoundingClientRect();
+
+        const startX = anchorRect.right - stageRect.left - 4;
+        const startY = anchorRect.top + anchorRect.height / 2 - stageRect.top;
+        const endX = targetRect.left - stageRect.left;
+        const endY = targetRect.top - stageRect.top;
+        const midX = startX + (endX - startX) * 0.52;
+
+        alignmentPath.setAttribute('d', `M ${startX.toFixed(1)} ${startY.toFixed(1)} L ${midX.toFixed(1)} ${startY.toFixed(1)} L ${midX.toFixed(1)} ${endY.toFixed(1)} L ${endX.toFixed(1)} ${endY.toFixed(1)}`);
+        alignmentPath.setAttribute('opacity', '0.85');
+        dotStart.setAttribute('cx', startX.toFixed(1));
+        dotStart.setAttribute('cy', startY.toFixed(1));
+        dotStart.setAttribute('opacity', '1');
+        dotEnd.setAttribute('cx', endX.toFixed(1));
+        dotEnd.setAttribute('cy', endY.toFixed(1));
+        dotEnd.setAttribute('opacity', '1');
+      }
+
+      function activateAttachment(itemEl) {
+        const id = itemEl.dataset.id;
+        const data = ATTACHMENTS[id];
+        if (!data) return;
+
+        attachmentsList.classList.add('has-active');
+        attachmentItems.forEach((el) => el.classList.toggle('is-active', el === itemEl));
+        flangeReticleSvg.style.transform = 'translate(-50%, -50%) scale(1.18)';
+        hoveredAttachmentEl = itemEl;
+
+        updateAlignmentLine(itemEl);
+        setTimeout(() => {
+          if (hoveredAttachmentEl === itemEl) updateAlignmentLine(itemEl);
+        }, 290);
+
+        if (activeAttachmentId !== id) {
+          activeAttachmentId = id;
+          clearTimeout(switchTimer);
+          descContent.classList.add('is-switching');
+          switchTimer = setTimeout(() => {
+            descSpec.textContent = data.spec;
+            descTitle.textContent = data.title;
+            descBody.textContent = data.body;
+            descContent.classList.remove('is-switching');
+          }, 120);
+        }
+      }
+
+      attachmentItems.forEach((item) => {
+        item.addEventListener('mouseenter', () => activateAttachment(item));
+        item.addEventListener('focus', () => activateAttachment(item));
+        item.addEventListener('click', () => activateAttachment(item));
+      });
+
+      attachmentsList.addEventListener('mouseleave', () => {
+        attachmentsList.classList.remove('has-active');
+        attachmentItems.forEach((el) => el.classList.remove('is-active'));
+        flangeReticleSvg.style.transform = 'translate(-50%, -50%) scale(1)';
+        alignmentPath.setAttribute('opacity', '0');
+        dotStart.setAttribute('opacity', '0');
+        dotEnd.setAttribute('opacity', '0');
+        hoveredAttachmentEl = null;
+      });
+
+      window.addEventListener('resize', () => {
+        if (hoveredAttachmentEl) updateAlignmentLine(hoveredAttachmentEl);
+      });
+
+      // =========================================================================
+      // 4. SECTION 4 (SPEC SHEET): SMOOTH GIF LOAD
+      // =========================================================================
+      const gifEl = document.getElementById('robot-gif');
+      function showGif() { gifEl.classList.add('is-loaded'); }
+      if (gifEl.complete && gifEl.naturalWidth > 0) {
+        showGif();
+      } else {
+        gifEl.addEventListener('load', showGif);
+        gifEl.addEventListener('error', () => {
+          gifEl.alt = 'Animácia robota sa nepodarilo načítať';
+          showGif();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
