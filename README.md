@@ -83,3 +83,4 @@ Kontajner beží na internom porte 8080 (navonok 8090), healthcheck na `/healthz
 `app/main.py` servíruje iba `dist/` — build nástroje (`app/`, `scripts/`,
 `node_modules/`, `assets/` zdroje) nie sú cez HTTP dostupné. HTML má
 `Cache-Control: no-cache`, hashované assety `max-age=31536000, immutable`.
+# mojzvar.sk
