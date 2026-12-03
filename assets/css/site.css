@@ -196,3 +196,31 @@
   user-select: none;
   -webkit-user-select: none;
 }
+
+/* ------------------------------------------------------------------ */
+/* Hero: single-line headline that spans the grid width, with the CAD    */
+/* render running behind it. Sized in container units so it always fits   */
+/* on one line, from 320px phones up to the 1600px max width.            */
+/* ------------------------------------------------------------------ */
+.hero-fit {
+  container-type: inline-size;
+  --hero-headline-size: clamp(2.05rem, 13.4vw, 15rem);
+}
+
+@supports (font-size: 1cqw) {
+  .hero-fit {
+    --hero-headline-size: clamp(2.05rem, 13.4cqw, 15rem);
+  }
+}
+
+.hero-headline {
+  font-size: var(--hero-headline-size);
+  white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+  /* Push the copy column below the absolutely positioned headline */
+  .hero-copy {
+    padding-top: calc(var(--hero-headline-size) * 0.94 + 2rem);
+  }
+}
