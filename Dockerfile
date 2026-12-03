@@ -1,8 +1,25 @@
+# --- build the site -------------------------------------------------------
+FROM node:22-slim AS web
+
+WORKDIR /build
+
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+
+COPY index.html vite.config.mjs tailwind.config.js postcss.config.cjs ./
+COPY src ./src
+COPY assets ./assets
+COPY public ./public
+
+RUN npm run build
+
+# --- serve it -------------------------------------------------------------
 FROM python:3.11-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PORT=8080
+    PORT=8080 \
+    SITE_DIR=/srv/openweld/site
 
 WORKDIR /srv/openweld
 
@@ -10,8 +27,7 @@ COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app ./app
-COPY index.html ./
-COPY assets ./assets
+COPY --from=web /build/dist ./site
 
 RUN adduser --system --uid 10001 --group site \
     && chown -R site:site /srv/openweld
