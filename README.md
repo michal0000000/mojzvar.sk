@@ -72,6 +72,11 @@ Kontajner beží na internom porte 8080 (navonok 8090), healthcheck na `/healthz
 
 - Obrázky sú z pôvodného zadania, premenované na ASCII názvy bez medzier
   (`image2_2.png` → `robot-cad.png` a pod.).
+- `robot-cad.png` a `effector-flange.png` majú vyrezané SolidWorks štúdio
+  (`scripts/cutout-bg.py` – flood fill pozadia z okrajov, priehľadná alfa), takže
+  render „pláva" na gradientovom pozadí stránky. Carouselové detaily
+  (`base-screws`, `welds`, `cable-routing`) si pozadie nechávajú – slúžia ako
+  orámované CAD dosky s popisom v svetlej časti záberu.
 - Tlačidlá „Stiahnuť .STL / BOM“ sú len demo — zobrazia toast, žiadny súbor sa
   nesťahuje. Reálne balíky patria do `public/downloads/` a handler na konci
   `index.html` (`[data-download-file]`) sa prepne na `<a download>`.

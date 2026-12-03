@@ -32,12 +32,12 @@
 /* Edge feathering for Section 3 robot arm (right edge stays 100% solid & flush) */
 .robot-arm-feather {
   -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, black 7%, black 100%),
-    linear-gradient(to bottom, transparent 0%, black 6%, black 92%, transparent 100%);
+    linear-gradient(to right, transparent 0%, black 14%, black 100%),
+    linear-gradient(to bottom, black 0%, black 88%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to right, transparent 0%, black 7%, black 100%),
-    linear-gradient(to bottom, transparent 0%, black 6%, black 92%, transparent 100%);
+    linear-gradient(to right, transparent 0%, black 14%, black 100%),
+    linear-gradient(to bottom, black 0%, black 88%, transparent 100%);
   mask-composite: intersect;
 }
 
@@ -101,19 +101,12 @@
   transition: opacity 160ms ease;
 }
 
-/* SECTION 2: Carousel Transitions */
+/* SECTION 2: Carousel — hard cut between slides, no cross-fade */
 .carousel-slide {
-  opacity: 0;
-  transform: translate3d(0, 10px, 0);
-  pointer-events: none;
-  transition:
-    opacity 340ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  display: none;
 }
 .carousel-slide.is-active {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-  pointer-events: auto;
+  display: block;
 }
 .tab-indicator {
   transform: scaleY(0);
@@ -133,17 +126,22 @@
 
 /* SECTION 3: Effector Attachments */
 .attachment-item {
-  transition:
-    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 220ms ease;
-  transform-origin: right center;
+  transition: opacity 220ms ease;
+}
+/* only the CAD graphic scales, anchored to its left edge - the row itself never
+   grows out towards the page edges */
+.attachment-item [data-flange-anchor] {
+  transform-origin: left center;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .attachments-list.has-active .attachment-item:not(.is-active) {
   opacity: 0.48;
 }
 .attachment-item.is-active {
-  transform: scale(1.11) translateX(10px);
   opacity: 1;
+}
+.attachment-item.is-active [data-flange-anchor] {
+  transform: scale(1.08);
 }
 @keyframes flangePulse {
   0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.7; }

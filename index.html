@@ -145,9 +145,9 @@
       id="hero"
       class="relative min-h-screen w-full flex items-center justify-center pt-20 pb-12 lg:py-0 px-6 sm:px-10 lg:px-14 scroll-mt-16"
     >
-      <div class="w-full max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      <div class="w-full max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
         <!-- LEFT COLUMN (~40%) -->
-        <div class="lg:col-span-5 flex flex-col justify-center items-start z-10 lg:pr-6">
+        <div class="lg:col-span-4 flex flex-col justify-center items-start z-10 lg:pr-4">
           <h1 class="text-4xl sm:text-5xl lg:text-[3.75rem] xl:text-[4.25rem] font-bold tracking-[-0.035em] leading-[1.04] text-cad-ink">
             Pozri sa zblízka.
           </h1>
@@ -166,13 +166,13 @@
         </div>
 
         <!-- RIGHT COLUMN (~60%): Interactive Robot Render & Precision Magnifier -->
-        <div class="lg:col-span-7 relative flex items-center justify-center w-full">
+        <div class="lg:col-span-8 relative flex items-center justify-end w-full">
           <div
             id="cad-stage"
-            class="relative inline-block max-w-full no-select cursor-crosshair touch-none"
+            class="relative inline-block max-w-full shrink-0 lg:w-[112%] lg:max-w-none no-select cursor-crosshair touch-none"
             aria-label="Interaktívny CAD náhľad zváracieho robota"
           >
-            <div id="img-crop-frame" class="relative inline-block max-w-full overflow-hidden cad-image-feather">
+            <div id="img-crop-frame" class="relative inline-block max-w-full overflow-hidden">
               <img
                 id="base-robot-img"
                 src="assets/img/robot-cad.png"
@@ -409,7 +409,7 @@
               role="tabpanel"
               aria-labelledby="tab-0"
             >
-              <div class="relative w-full h-[250px] sm:h-full overflow-hidden cad-image-feather">
+              <div class="relative w-full h-[250px] sm:h-full overflow-hidden ring-1 ring-slate-900/10">
                 <img
                   src="assets/img/base-screws.png"
                   width="1822"
@@ -418,7 +418,7 @@
                   decoding="async"
                   alt="Štandardné metrické skrutky na základni robota"
                   draggable="false"
-                  class="w-full h-full object-cover scale-[1.07] origin-center select-none pointer-events-none"
+                  class="w-full h-full object-cover select-none pointer-events-none"
                   style="object-position: 52% 16%;"
                 />
               </div>
@@ -443,7 +443,7 @@
               aria-labelledby="tab-1"
               aria-hidden="true"
             >
-              <div class="relative w-full h-[250px] sm:h-full overflow-hidden cad-image-feather">
+              <div class="relative w-full h-[250px] sm:h-full overflow-hidden ring-1 ring-slate-900/10">
                 <img
                   src="assets/img/welds.png"
                   width="1315"
@@ -452,7 +452,7 @@
                   decoding="async"
                   alt="Nosné oceľové zvary konštrukcie"
                   draggable="false"
-                  class="w-full h-full object-cover scale-[1.04] origin-center select-none pointer-events-none"
+                  class="w-full h-full object-cover select-none pointer-events-none"
                   style="object-position: 34% 50%;"
                 />
               </div>
@@ -479,7 +479,7 @@
               aria-labelledby="tab-2"
               aria-hidden="true"
             >
-              <div class="relative w-full h-[250px] sm:h-full overflow-hidden cad-image-feather">
+              <div class="relative w-full h-[250px] sm:h-full overflow-hidden ring-1 ring-slate-900/10">
                 <img
                   src="assets/img/cable-routing.png"
                   width="1653"
@@ -488,7 +488,7 @@
                   decoding="async"
                   alt="Vytlačené energetické reťaze a vedenie káblov"
                   draggable="false"
-                  class="w-full h-full object-cover scale-[1.08] origin-center select-none pointer-events-none"
+                  class="w-full h-full object-cover select-none pointer-events-none"
                   style="object-position: 46% 54%;"
                 />
               </div>
@@ -545,10 +545,10 @@
     <section
       id="efektor"
       aria-label="Univerzálny efektor"
-      class="cad-section-divider relative min-h-screen w-full flex flex-col justify-center py-16 lg:py-20 overflow-hidden scroll-mt-16"
+      class="cad-section-divider relative min-h-screen w-full flex flex-col justify-center py-12 lg:py-14 overflow-hidden scroll-mt-16"
     >
       <!-- Top-Left Title -->
-      <div class="w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14 mb-8 lg:mb-4 z-20">
+      <div class="w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14 mb-5 lg:mb-6 z-20">
         <div class="font-mono text-[11px] sm:text-xs tracking-[0.12em] uppercase text-cad-slate mb-2.5">
           ISO 9409-1 // MODULÁRNY SYSTÉM
         </div>
@@ -560,7 +560,7 @@
       <!-- Main Horizontal Assembly Stage -->
       <div
         id="assembly-stage"
-        class="relative w-full flex flex-col-reverse lg:flex-row items-stretch lg:items-center justify-between gap-10 lg:gap-0"
+        class="relative w-full flex flex-col-reverse lg:flex-row items-stretch lg:items-start justify-between gap-10 lg:gap-0"
       >
         <!-- Dynamic Stepped CAD Alignment Line SVG -->
         <svg
@@ -583,8 +583,8 @@
         </svg>
 
         <!-- LEFT SIDE (~43%): 4 Side-View SolidWorks CAD SVG Attachments -->
-        <div class="w-full lg:w-[43%] pl-6 sm:pl-10 lg:pl-14 pr-6 sm:pr-10 lg:pr-8 flex flex-col justify-center z-20">
-          <div id="attachments-list" class="attachments-list flex flex-col gap-6 sm:gap-7" role="list" aria-label="Dostupné nadstavce efektora">
+        <div class="w-full lg:w-[43%] pl-6 sm:pl-10 lg:pl-14 pr-6 sm:pr-10 lg:pr-8 flex flex-col justify-start z-20">
+          <div id="attachments-list" class="attachments-list flex flex-col gap-6 sm:gap-7 max-w-[450px]" role="list" aria-label="Dostupné nadstavce efektora">
             <!-- 01: Príruba ISO 9409-1-50-4-M6 -->
             <button
               type="button"
@@ -774,7 +774,7 @@
         <!-- RIGHT SIDE (~57%, flush right): Robot head + Description below -->
         <div class="w-full lg:w-[57%] flex flex-col items-end justify-center relative z-10">
           <div id="robot-arm-wrapper" class="relative w-full overflow-hidden robot-arm-feather">
-            <div class="relative w-full aspect-[16/10] sm:aspect-[16/9.5] overflow-hidden">
+            <div class="relative w-full aspect-[16/10] sm:aspect-[16/9.5] lg:aspect-auto lg:h-[54vh] overflow-hidden">
               <img
                 id="robot-arm-img"
                 src="assets/img/effector-flange.png"
@@ -805,7 +805,7 @@
           </div>
 
           <!-- Description Panel directly beneath the robot head (Item 1 active by default) -->
-          <div class="w-full px-6 sm:px-10 lg:pl-16 lg:pr-14 mt-4 lg:mt-2 min-h-[145px]">
+          <div class="w-full px-6 sm:px-10 lg:pl-16 lg:pr-14 mt-4 lg:mt-2 min-h-[130px]">
             <div class="relative pt-5 border-t border-slate-900/15 max-w-[540px]">
               <span
                 id="desc-accent-tick"
