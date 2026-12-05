@@ -1,5 +1,18 @@
 /* Page-specific styles for the MOJZVAR R1 page.
    (Custom CAD look: viewport background, lens, carousel, spec table.) */
+
+/* ------------------------------------------------------------------ */
+/* ACCENT SYSTEM                                                       */
+/* Green already lives in the robot renders, so orange carries every    */
+/* interactive / active state and green is reserved for passive status. */
+/* ------------------------------------------------------------------ */
+:root {
+  --accent-action: #D95B16; /* interactive + active UI (hover, active tab, callouts) */
+  --accent-status: #84A92C; /* passive status only (dots, readouts) */
+  /* channel triplets so Tailwind utilities can still apply /opacity */
+  --accent-action-rgb: 217 91 22;
+  --accent-status-rgb: 132 169 44;
+}
 /* Global SolidWorks-like studio viewport background */
 .solidworks-bg {
   background: linear-gradient(
@@ -52,7 +65,7 @@
   right: 0;
   bottom: -4px;
   height: 1.5px;
-  background-color: #D95B16;
+  background-color: var(--accent-action);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -66,7 +79,7 @@
 
 /* Accents pulled from the robot renders: KUKA green + fixture orange */
 .hero-accent {
-  color: #D95B16;
+  color: var(--accent-action);
   font-weight: 600;
   white-space: nowrap;
   background-image: linear-gradient(
@@ -234,7 +247,7 @@
   width: 44px;
   height: 3px;
   margin-bottom: 18px;
-  background-color: #84A92C;
+  background-color: #111315;
 }
 
 .trust-headline {

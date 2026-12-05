@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="/src/styles.css" />
   <link rel="stylesheet" href="/assets/css/site.css" />
 </head>
-<body class="solidworks-bg text-cad-ink font-sans antialiased selection:bg-cad-lime/20 selection:text-cad-ink overflow-x-hidden">
+<body class="solidworks-bg text-cad-ink font-sans antialiased selection:bg-cad-orange/20 selection:text-cad-ink overflow-x-hidden">
 
   <!-- ========================================================================= -->
   <!-- HEADER (HLAVIČKA) — Sticky Minimal CAD Navigation Bar                     -->
@@ -103,10 +103,10 @@
         <button
           type="button"
           data-open-modal
-          class="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-cad-ink text-white font-mono text-[12px] font-medium tracking-[0.03em] border border-cad-ink hover:bg-white hover:text-cad-ink transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cad-ink/30"
+          class="group hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-cad-ink text-white font-mono text-[12px] font-medium tracking-[0.03em] border border-cad-ink hover:bg-cad-orange hover:border-cad-orange transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cad-orange/40"
         >
           <span>Stiahnuť .STL / BOM</span>
-          <span aria-hidden="true" class="text-cad-lime">↓</span>
+          <span aria-hidden="true" class="text-cad-orange transition-colors group-hover:text-white">↓</span>
         </button>
 
         <!-- Mobile Menu Button -->
@@ -169,8 +169,8 @@
 
           <div class="mt-8 inline-flex items-center gap-2.5 font-mono text-[11px] sm:text-xs tracking-[0.06em] uppercase text-cad-slate">
             <span class="relative flex h-2 w-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cad-lime opacity-60"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-cad-lime"></span>
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cad-orange opacity-60"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-cad-orange"></span>
             </span>
             <span>[ HÝB KURZOROM PRE CAD LUPU // 2.5× ZOOM ]</span>
           </div>
@@ -206,9 +206,9 @@
               class="absolute inset-0 w-full h-full overflow-visible pointer-events-none z-30"
               aria-hidden="true"
             >
-              <circle id="leader-anchor-pulse" cx="0" cy="0" r="9" fill="none" stroke="#84A92C" stroke-width="1" opacity="0" />
+              <circle id="leader-anchor-pulse" cx="0" cy="0" r="9" fill="none" stroke="var(--accent-action)" stroke-width="1" opacity="0" />
               <circle id="leader-anchor-outer" cx="0" cy="0" r="4.5" fill="#ffffff" stroke="#111315" stroke-width="1.25" opacity="0" />
-              <circle id="leader-anchor-core" cx="0" cy="0" r="1.8" fill="#84A92C" opacity="0" />
+              <circle id="leader-anchor-core" cx="0" cy="0" r="1.8" fill="var(--accent-action)" opacity="0" />
               <path
                 id="leader-line"
                 d=""
@@ -230,7 +230,7 @@
               <div class="inline-flex items-center gap-1.5 bg-white/95 backdrop-blur-sm border border-slate-900/20 px-2.5 py-1 shadow-sm whitespace-nowrap font-mono text-[11px] sm:text-[12px] tracking-[-0.01em]">
                 <span id="stl-filename" class="font-semibold text-cad-ink"></span>
                 <span class="text-slate-300 select-none">//</span>
-                <span id="stl-material" class="font-medium text-cad-lime"></span>
+                <span id="stl-material" class="font-medium text-cad-orange"></span>
                 <span class="text-slate-300 select-none">//</span>
                 <span id="stl-meta" class="text-slate-600"></span>
               </div>
@@ -397,7 +397,7 @@
               data-index="0"
               class="tab-btn group relative w-full text-left py-3.5 pl-3.5 pr-1 flex items-center justify-between transition-colors duration-200 focus:outline-none"
             >
-              <span class="tab-indicator absolute left-0 top-2.5 bottom-2.5 w-[2px] bg-cad-lime"></span>
+              <span class="tab-indicator absolute left-0 top-2.5 bottom-2.5 w-[2px] bg-cad-orange"></span>
               <span class="flex items-baseline gap-3">
                 <span class="font-mono text-[11px] tracking-[0.06em] text-cad-slate/80 group-aria-selected:text-cad-ink">01</span>
                 <span class="text-[14px] sm:text-[15px] font-medium text-cad-slate group-hover:text-cad-ink group-aria-selected:text-cad-ink group-aria-selected:font-semibold transition-colors">
@@ -414,7 +414,7 @@
               data-index="1"
               class="tab-btn group relative w-full text-left py-3.5 pl-3.5 pr-1 flex items-center justify-between transition-colors duration-200 focus:outline-none"
             >
-              <span class="tab-indicator absolute left-0 top-2.5 bottom-2.5 w-[2px] bg-cad-lime"></span>
+              <span class="tab-indicator absolute left-0 top-2.5 bottom-2.5 w-[2px] bg-cad-orange"></span>
               <span class="flex items-baseline gap-3">
                 <span class="font-mono text-[11px] tracking-[0.06em] text-cad-slate/80 group-aria-selected:text-cad-ink">02</span>
                 <span class="text-[14px] sm:text-[15px] font-medium text-cad-slate group-hover:text-cad-ink group-aria-selected:text-cad-ink group-aria-selected:font-semibold transition-colors">
@@ -431,7 +431,7 @@
               data-index="2"
               class="tab-btn group relative w-full text-left py-3.5 pl-3.5 pr-1 flex items-center justify-between transition-colors duration-200 focus:outline-none"
             >
-              <span class="tab-indicator absolute left-0 top-2.5 bottom-2.5 w-[2px] bg-cad-lime"></span>
+              <span class="tab-indicator absolute left-0 top-2.5 bottom-2.5 w-[2px] bg-cad-orange"></span>
               <span class="flex items-baseline gap-3">
                 <span class="font-mono text-[11px] tracking-[0.06em] text-cad-slate/80 group-aria-selected:text-cad-ink">03</span>
                 <span class="text-[14px] sm:text-[15px] font-medium text-cad-slate group-hover:text-cad-ink group-aria-selected:text-cad-ink group-aria-selected:font-semibold transition-colors">
@@ -448,7 +448,7 @@
               data-index="3"
               class="tab-btn group relative w-full text-left py-3.5 pl-3.5 pr-1 flex items-center justify-between transition-colors duration-200 focus:outline-none"
             >
-              <span class="tab-indicator absolute left-0 top-2.5 bottom-2.5 w-[2px] bg-cad-lime"></span>
+              <span class="tab-indicator absolute left-0 top-2.5 bottom-2.5 w-[2px] bg-cad-orange"></span>
               <span class="flex items-baseline gap-3">
                 <span class="font-mono text-[11px] tracking-[0.06em] text-cad-slate/80 group-aria-selected:text-cad-ink">04</span>
                 <span class="text-[14px] sm:text-[15px] font-medium text-cad-slate group-hover:text-cad-ink group-aria-selected:text-cad-ink group-aria-selected:font-semibold transition-colors">
@@ -469,7 +469,7 @@
               id="btn-prev"
               type="button"
               aria-label="Predchádzajúca položka"
-              class="w-9 h-9 border border-slate-900/15 bg-white/70 hover:bg-cad-ink hover:text-white hover:border-cad-ink flex items-center justify-center font-mono text-xs text-cad-ink transition-colors duration-200"
+              class="w-9 h-9 border border-slate-900/15 bg-white/70 hover:text-cad-orange hover:border-cad-orange flex items-center justify-center font-mono text-xs text-cad-ink transition-colors duration-200"
             >
               ←
             </button>
@@ -477,7 +477,7 @@
               id="btn-next"
               type="button"
               aria-label="Ďalšia položka"
-              class="w-9 h-9 border border-slate-900/15 bg-white/70 hover:bg-cad-ink hover:text-white hover:border-cad-ink flex items-center justify-center font-mono text-xs text-cad-ink transition-colors duration-200"
+              class="w-9 h-9 border border-slate-900/15 bg-white/70 hover:text-cad-orange hover:border-cad-orange flex items-center justify-center font-mono text-xs text-cad-ink transition-colors duration-200"
             >
               →
             </button>
@@ -510,7 +510,7 @@
 
               <div class="relative sm:absolute sm:inset-x-0 sm:bottom-[6%] sm:h-[40%] flex flex-col items-start sm:items-center justify-center pt-5 sm:pt-0 sm:px-10 text-left sm:text-center z-20">
                 <div aria-hidden="true" class="hidden sm:flex flex-col items-center mb-3.5">
-                  <span class="w-1.5 h-1.5 rounded-full bg-cad-lime"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-cad-orange"></span>
                   <span class="w-px h-10 bg-cad-ink/30"></span>
                 </div>
                 <span class="font-mono text-[11px] tracking-[0.11em] uppercase text-cad-slate">01 // METRICKÝ ŠTANDARD</span>
@@ -544,7 +544,7 @@
 
               <div class="relative sm:absolute sm:top-1/2 sm:-translate-y-1/2 sm:left-[44%] sm:right-[4%] flex items-center pt-5 sm:pt-0 z-20">
                 <div aria-hidden="true" class="hidden md:flex items-center mr-5 shrink-0">
-                  <span class="w-1.5 h-1.5 rounded-full bg-cad-lime"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-cad-orange"></span>
                   <span class="h-px w-12 lg:w-16 bg-cad-ink/30"></span>
                 </div>
                 <div class="max-w-[36ch]">
@@ -580,7 +580,7 @@
 
               <div class="relative sm:absolute sm:top-1/2 sm:-translate-y-1/2 sm:left-[52%] sm:right-[4%] flex items-center pt-5 sm:pt-0 z-20">
                 <div aria-hidden="true" class="hidden md:flex items-center mr-5 shrink-0">
-                  <span class="w-1.5 h-1.5 rounded-full bg-cad-lime"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-cad-orange"></span>
                   <span class="h-px w-10 lg:w-14 bg-cad-ink/30"></span>
                 </div>
                 <div class="max-w-[36ch]">
@@ -654,7 +654,7 @@
             stroke-linecap="square"
             opacity="0"
           />
-          <circle id="alignment-dot-start" cx="0" cy="0" r="3.2" fill="#84A92C" stroke="#111315" stroke-width="1" opacity="0" />
+          <circle id="alignment-dot-start" cx="0" cy="0" r="3.2" fill="var(--accent-action)" stroke="#111315" stroke-width="1" opacity="0" />
           <circle id="alignment-dot-end" cx="0" cy="0" r="3.5" fill="#ffffff" stroke="#111315" stroke-width="1.35" opacity="0" />
         </svg>
         <!-- Title sits in the left column, above the attachment list -->
@@ -685,14 +685,14 @@
                 style="left: 7.33%; top: 67.5%;"
                 aria-hidden="true"
               >
-                <span class="flange-pulse-ring absolute top-0 left-0 w-9 h-9 rounded-full border border-cad-lime/70"></span>
+                <span class="flange-pulse-ring absolute top-0 left-0 w-9 h-9 rounded-full border border-cad-orange/70"></span>
                 <svg viewBox="0 0 36 36" class="w-9 h-9 -translate-x-1/2 -translate-y-1/2 transition-transform duration-300" id="flange-reticle-svg">
                   <circle cx="18" cy="18" r="9" fill="none" stroke="#111315" stroke-width="1" stroke-dasharray="3 2" opacity="0.65" />
                   <line x1="18" y1="3" x2="18" y2="12" stroke="#111315" stroke-width="1" />
                   <line x1="18" y1="24" x2="18" y2="33" stroke="#111315" stroke-width="1" />
                   <line x1="3" y1="18" x2="12" y2="18" stroke="#111315" stroke-width="1" />
                   <line x1="24" y1="18" x2="33" y2="18" stroke="#111315" stroke-width="1" />
-                  <circle cx="18" cy="18" r="2.2" fill="#84A92C" />
+                  <circle cx="18" cy="18" r="2.2" fill="var(--accent-action)" />
                 </svg>
               </div>
             </div>
@@ -703,11 +703,11 @@
             <div class="relative pt-4 border-t border-slate-900/15 max-w-[540px]">
               <span
                 id="desc-accent-tick"
-                class="absolute -top-[1.5px] left-0 w-10 h-[2.5px] bg-cad-lime transition-colors duration-300"
+                class="absolute -top-[1.5px] left-0 w-10 h-[2.5px] bg-cad-orange transition-colors duration-300"
               ></span>
               <div id="desc-content" class="desc-content">
                 <div id="desc-spec" class="font-mono text-[11px] tracking-[0.1em] uppercase text-cad-slate">
-                  01 // ISO 9409-1 // AL 6061
+                  <span class="text-cad-orange">01</span> // ISO 9409-1 // AL 6061
                 </div>
                 <h3 id="desc-title" class="mt-2 text-xl sm:text-2xl font-bold tracking-[-0.025em] text-cad-ink">
                   Príruba ISO 9409-1-50-4-M6
@@ -954,7 +954,7 @@
                 <tr class="bg-cad-surface">
                   <th colspan="2" class="px-5 py-4 font-normal">
                     <div class="font-mono text-[11px] sm:text-xs font-medium tracking-[0.1em] uppercase text-cad-slate">
-                      SPEC_SHEET // REV 1.0 // MIERKA 1:1
+                      SPEC_SHEET // <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-cad-lime"></span>REV 1.0</span> // MIERKA 1:1
                     </div>
                     <div class="mt-1 font-mono text-lg sm:text-xl font-semibold tracking-[-0.01em] text-cad-ink">
                       SPEC_SHEET // REV 1.0
@@ -990,7 +990,7 @@
                 </tr>
                 <tr class="spec-row">
                   <td class="px-5 py-3.5 text-sm sm:text-[15px] font-medium text-cad-ink">Cena materiálu (BOM)</td>
-                  <td class="px-5 py-3.5 text-right font-mono text-sm sm:text-[15px] font-semibold text-cad-ink tabular-nums"><span class="font-bold">~1 200 €</span></td>
+                  <td class="px-5 py-3.5 text-right font-mono text-sm sm:text-[15px] font-semibold text-cad-ink tabular-nums"><span class="text-cad-orange font-bold">~1 200 €</span></td>
                 </tr>
               </tbody>
 
@@ -1016,7 +1016,7 @@
 
         <!-- Section header -->
         <div class="mb-8">
-          <div class="w-6 h-[2px] bg-cad-lime mb-3.5"></div>
+          <div class="w-6 h-[2px] bg-cad-ink mb-3.5"></div>
           <div class="font-mono text-[11px] uppercase tracking-[0.08em] text-cad-slate mb-2">
             05 // TEAM ASSEMBLY
           </div>
@@ -1303,10 +1303,10 @@
             // NAVIGÁCIA
           </div>
           <ul class="space-y-2.5 text-sm text-cad-muted">
-            <li><a href="#hero" class="hover:text-cad-ink transition-colors">Prehľad</a></li>
-            <li><a href="#konstrukcia" class="hover:text-cad-ink transition-colors">Konštrukcia</a></li>
-            <li><a href="#efektor" class="hover:text-cad-ink transition-colors">Efektor</a></li>
-            <li><a href="#parametre" class="hover:text-cad-ink transition-colors">Parametre</a></li>
+            <li><a href="#hero" class="hover:text-cad-orange transition-colors">Prehľad</a></li>
+            <li><a href="#konstrukcia" class="hover:text-cad-orange transition-colors">Konštrukcia</a></li>
+            <li><a href="#efektor" class="hover:text-cad-orange transition-colors">Efektor</a></li>
+            <li><a href="#parametre" class="hover:text-cad-orange transition-colors">Parametre</a></li>
           </ul>
         </div>
 
@@ -1317,17 +1317,17 @@
           </div>
           <ul class="space-y-2.5 text-sm text-cad-muted">
             <li>
-              <button type="button" data-open-modal class="hover:text-cad-ink transition-colors text-left">
+              <button type="button" data-open-modal class="hover:text-cad-orange transition-colors text-left">
                 STL balík (42 dielov) →
               </button>
             </li>
             <li>
-              <button type="button" data-open-modal class="hover:text-cad-ink transition-colors text-left">
+              <button type="button" data-open-modal class="hover:text-cad-orange transition-colors text-left">
                 STEP zostava (SolidWorks) →
               </button>
             </li>
             <li>
-              <button type="button" data-open-modal class="hover:text-cad-ink transition-colors text-left">
+              <button type="button" data-open-modal class="hover:text-cad-orange transition-colors text-left">
                 Kusovník materiálu (BOM) →
               </button>
             </li>
@@ -1336,7 +1336,7 @@
                 href="https://github.com/michal0000000/mojzvar.sk"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="hover:text-cad-ink transition-colors"
+                class="hover:text-cad-orange transition-colors"
               >
                 Firmware (GitHub) →
               </a>
@@ -1355,7 +1355,7 @@
           <span class="text-slate-300">·</span>
           <span>REV 1.0</span>
           <span class="text-slate-300">·</span>
-          <span class="text-cad-lime font-semibold">OPEN-SOURCE HARDWARE</span>
+          <span class="text-cad-slate font-semibold">OPEN-SOURCE HARDWARE</span>
         </div>
       </div>
     </div>
@@ -1659,7 +1659,7 @@
             leaderAnchorPulse.setAttribute('opacity', '0');
             stlCallout.style.opacity = '0';
             lensCrosshair.setAttribute('stroke', 'rgba(17, 19, 21, 0.65)');
-            lensZoneBadge.classList.remove('bg-cad-lime');
+            lensZoneBadge.classList.remove('bg-cad-orange');
             lensZoneBadge.classList.add('bg-cad-ink/85');
           }
           return;
@@ -1670,9 +1670,9 @@
           stlFilename.textContent = spot.filename;
           stlMaterial.textContent = spot.material;
           stlMeta.textContent = spot.meta;
-          lensCrosshair.setAttribute('stroke', '#84A92C');
+          lensCrosshair.setAttribute('stroke', 'var(--accent-action)');
           lensZoneBadge.classList.remove('bg-cad-ink/85');
-          lensZoneBadge.classList.add('bg-cad-lime');
+          lensZoneBadge.classList.add('bg-cad-orange');
         }
 
         const ax = spot.pxX;
@@ -1921,7 +1921,7 @@
           clearTimeout(switchTimer);
           descContent.classList.add('is-switching');
           switchTimer = setTimeout(() => {
-            descSpec.textContent = data.spec;
+            descSpec.innerHTML = '<span class="text-cad-orange">' + data.spec.slice(0, 2) + '</span>' + data.spec.slice(2);
             descTitle.textContent = data.title;
             descBody.textContent = data.body;
             descContent.classList.remove('is-switching');
