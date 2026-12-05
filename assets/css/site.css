@@ -154,7 +154,7 @@
   opacity: 1;
 }
 .attachment-item.is-active .att-num {
-  color: #D95B16;
+  color: #111315;
 }
 .attachment-item.is-active [data-flange-anchor] {
   transform: scale(1.08);
