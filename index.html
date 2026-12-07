@@ -164,7 +164,7 @@
             Pozri sa zblízka.
           </h1>
           <p class="mt-6 text-lg sm:text-xl lg:text-[1.28rem] font-normal leading-[1.6] text-cad-muted max-w-[34rem]">
-            Priemyselné zváranie bez priemyselného rozpočtu. Prvý <span class="hero-accent">open-source</span> zvárací robot.
+            Priemyselné zváranie bez priemyselného rozpočtu. Prvá <span class="hero-accent">open-source</span> zváracia linka.
           </p>
 
           <div class="mt-8 inline-flex items-center gap-2.5 font-mono text-[11px] sm:text-xs tracking-[0.06em] uppercase text-cad-slate">
@@ -274,7 +274,7 @@
                   id="lens-zone-badge"
                   class="px-2 py-0.5 bg-cad-ink/85 text-white font-mono text-[9.5px] tracking-[0.06em] uppercase whitespace-nowrap"
                 >
-                  ZÓNA: RAMENO
+                  ZÓNA: ROBOT
                 </div>
                 <div
                   id="lens-coords"
@@ -981,16 +981,12 @@
                   <td class="px-5 py-3.5 text-right font-mono text-sm sm:text-[15px] font-semibold text-cad-ink tabular-nums">±0,1 mm</td>
                 </tr>
                 <tr class="spec-row">
-                  <td class="px-5 py-3.5 text-sm sm:text-[15px] font-medium text-cad-ink">Čas 3D tlače</td>
-                  <td class="px-5 py-3.5 text-right font-mono text-sm sm:text-[15px] font-semibold text-cad-ink tabular-nums">~72 h</td>
-                </tr>
-                <tr class="spec-row">
                   <td class="px-5 py-3.5 text-sm sm:text-[15px] font-medium text-cad-ink">Napájanie</td>
                   <td class="px-5 py-3.5 text-right font-mono text-sm sm:text-[15px] font-semibold text-cad-ink tabular-nums">230 V</td>
                 </tr>
                 <tr class="spec-row">
                   <td class="px-5 py-3.5 text-sm sm:text-[15px] font-medium text-cad-ink">Cena materiálu (BOM)</td>
-                  <td class="px-5 py-3.5 text-right font-mono text-sm sm:text-[15px] font-semibold text-cad-ink tabular-nums"><span class="text-cad-orange font-bold">~1 200 €</span></td>
+                  <td class="px-5 py-3.5 text-right font-mono text-sm sm:text-[15px] font-semibold text-cad-ink tabular-nums"><span class="text-cad-orange font-bold">144 000 €</span></td>
                 </tr>
               </tbody>
 
@@ -1348,6 +1344,9 @@
 
     <!-- SolidWorks-style Bottom Status Bar -->
     <div class="border-t border-slate-900/10 bg-cad-surface/70">
+      <div class="w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14 pt-3.5 pb-1 font-mono text-[11px] tracking-[0.04em] text-cad-muted">
+        <p>Stránka patrí k fiktívnemu študentskému projektu.</p>
+      </div>
       <div class="w-full max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-14 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] tracking-[0.06em] text-cad-slate">
         <span>© 2026 MOJZVAR PROJECT</span>
         <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
@@ -1575,11 +1574,10 @@
       const SNAP_RADIUS_RATIO = 0.11;
 
       const STL_HOTSPOTS = [
-        { id: 'baza', zone: 'ZÁKLADŇA', x: 60.5, y: 54.5, filename: 'kryt_bazy_elektronika.stl', material: 'PETG', meta: '3h 15m' },
-        { id: 'cykloida', zone: 'RAMENO', x: 55.5, y: 41.5, filename: 'klb_02_cykloida.stl', material: 'PA12-CF', meta: '40 % gyroid' },
-        { id: 'kabel', zone: 'RAMENO', x: 50.0, y: 15.0, filename: 'kabelovy_nosic_v3.stl', material: 'PETG', meta: '0,20 € / článok' },
-        { id: 'motor', zone: 'RAMENO', x: 59.5, y: 20.5, filename: 'drziak_motora_J3.stl', material: 'ASA', meta: '1,80 €' },
-        { id: 'efektor', zone: 'EFEKTOR', x: 41.2, y: 20.5, filename: 'efektor_iso9409_mount.stl', material: 'PA12-CF', meta: '45 min' },
+        { id: 'lista', zone: 'LIŠTA', x: 33.0, y: 66.2, dirX: 'left', dirY: 'down', elbowGap: 52, filename: 'kolajnice_kuka_kl4000.stl', material: 'OCEĽ', meta: '4 000 mm' },
+        { id: 'robot', zone: 'ROBOT', x: 56.0, y: 47.5, filename: 'kuka_kr120_r2500.stl', material: 'OCEĽ', meta: '6 osí' },
+        { id: 'stol', zone: 'STÔL', x: 23.5, y: 77.5, filename: 'stol_pre_dopravnik.stl', material: 'OCEĽ', meta: '3 000 mm' },
+        { id: 'stena', zone: 'STENA', x: 85.5, y: 64.5, dirY: 'down', filename: 'ochranna_stena.stl', material: 'PLETIVO', meta: '2,2 m' },
       ];
 
       const stage = document.getElementById('cad-stage');
@@ -1627,9 +1625,10 @@
       }
 
       function getSpatialZone(normX, normY) {
-        if (normY < 0.28 && normX < 0.47) return 'EFEKTOR';
-        if (normY < 0.49 && normX > 0.38 && normX < 0.70) return 'RAMENO';
-        if (normY < 0.62 && normX > 0.50 && normX < 0.72) return 'ZÁKLADŇA';
+        if (normY < 0.62 && normX >= 0.38 && normX <= 0.72) return 'ROBOT';
+        if (normY >= 0.62 && normY <= 0.71 && normX > 0.23 && normX < 0.73) return 'LIŠTA';
+        if (normY > 0.45 && (normX < 0.23 || normX > 0.72)) return 'STENA';
+        if (normY > 0.71) return 'STÔL';
         return 'KONŠTRUKCIA';
       }
 
@@ -1687,9 +1686,10 @@
         if (dirX === -1 && spaceLeft < calloutWidth + 100) {
           dirX = spaceRight >= spaceLeft ? 1 : -1;
         }
-        const dirY = ay > frameRect.height * 0.32 ? -1 : 1;
+        if (spot.dirX) dirX = spot.dirX === 'left' ? -1 : 1;
+        const dirY = spot.dirY ? (spot.dirY === 'down' ? 1 : -1) : (ay > frameRect.height * 0.32 ? -1 : 1);
 
-        const elbowDist = LENS_RADIUS + 26;
+        const elbowDist = LENS_RADIUS + (spot.elbowGap || 26);
         const ex = ax + dirX * elbowDist * 0.72;
         const ey = ay + dirY * elbowDist * 0.72;
         const underlineLen = Math.max(120, Math.min(calloutWidth, 270));
